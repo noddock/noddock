@@ -38,7 +38,7 @@ noddock 应用通过 GitHub Releases 分发：
 
 | 路径               | 说明                                                                                               |
 | ------------------ | -------------------------------------------------------------------------------------------------- |
-| `nodes/`           | 内置节点实现（LLM、MCP、exec、db、json、logic、stream、audio、image、ui、core）。                  |
+| `nodes/`           | 内置节点实现（LLM、MCP、exec、db、json、logic、stream、audio、image、ui、core、system）。          |
 | `runtime/`         | mock 运行时：节点 spec/参数/上下文/流类型、注册表、单节点运行器。                                  |
 | `cmd/noddock/`     | 示例程序：运行单个节点（Json--InlineJS 演示）并打印结果上下文。                                    |
 | `example_project/` | 安装时自带的示例项目，包含教程提及的参考工作流。                                                   |

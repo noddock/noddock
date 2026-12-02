@@ -8,6 +8,9 @@ const (
 	EventSSEClose      EventType = "sse_close"
 	EventSseBuildAudio EventType = "sse_build_audio"
 	EventLLMChunk      EventType = "llm_chunk"
+
+	EventNodeSandboxUpdated EventType = "node_sandbox_updated"
+	EventHtmlDone           EventType = "html_done"
 )
 
 type Event struct {

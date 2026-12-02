@@ -34,6 +34,14 @@ func (t *runTool) RunWorkflow(string) error {
 	return nil
 }
 
+// mock：单节点运行没有可中断的运行态，no-op（返回 mock 结果）。
+func (t *runTool) Interrupt(rollback bool) {}
+
+// mock：没有 sandbox 前端，不会收到 EventHtmlDone，直接返回空 payload（返回 mock 结果）。
+func (t *runTool) WaitHtmlDone() (map[string]any, error) {
+	return map[string]any{}, nil
+}
+
 // 报告资源表里是否有该 key。Resource给定key后可以跨节点获取，避免同一个资源每次都重新加载
 func (t *runTool) RecourceHas(key string) bool {
 	_, ok := manager.Resource[key]

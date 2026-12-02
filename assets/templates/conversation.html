@@ -1,22 +1,11 @@
 <head>
     <link rel="stylesheet" href="/assets/output.css" />
+    <!-- markdown 渲染（静态 message 用） -->
+    <script src="/assets/js/md_render.js"></script>
     <!-- alpine -->
     <script defer src="/assets/js_ext/alpine@3.14.8.min.js"></script>
-    <style>
-        .msg-content {
-            white-space: pre-wrap;
-            word-break: break-word;
-        }
-
-        .msg-actions {
-            opacity: 0;
-            transition: opacity .15s;
-        }
-
-        .msg-row:hover .msg-actions {
-            opacity: 1;
-        }
-    </style>
+    <!-- conversation 专属样式（md 渲染 + 消息气泡，覆盖全局 .md-body） -->
+    <link rel="stylesheet" href="/assets/templates/conversation_md.css" />
 </head>
 
 <body class="bg-neutral-900 text-neutral-100 h-screen overflow-hidden" x-data="chatDemo(__params)">
@@ -32,8 +21,7 @@
             <button class="bg-neutral-800 hover:bg-neutral-600 px-2 py-1 rounded-md" :disabled="page >= totalPages"
                 @click="page++">→</button>
             <div class="flex-1"></div>
-            <button class="bg-neutral-800 hover:bg-neutral-700 px-3 py-2 rounded-lg"
-                @click="runWorkflow(chat_workflow)">
+            <button class="bg-neutral-800 hover:bg-neutral-700 px-3 py-2 rounded-lg" @click="runChat()">
                 ▶ Run
             </button>
             <button class="bg-neutral-800 hover:bg-neutral-600 px-3 py-2 rounded-lg" :disabled="compressing"
@@ -48,11 +36,13 @@
         <!-- ═══════════ 消息区 ═══════════ -->
         <div class="flex-1 overflow-y-auto flex flex-col-reverse scroll-smooth" x-ref="messages">
 
-            <!-- SSE 预览（DOM 首 = 视觉最下方）：#stream_out 接收 llm_chunk 增量 -->
+            <!-- SSE 预览（DOM 首 = 视觉最下方）：#stream_in 只留当前未闭合 block -->
             <div class="w-full px-6 pb-4" x-show="streaming">
                 <div class="max-w-2xl mx-auto bg-neutral-800 rounded-lg px-4 py-3">
-                    <div class="text-xs text-gray-400 mb-1">streaming…</div>
-                    <div id="stream_out" x-ref="stream_out" class="msg-content"></div>
+                    <!-- reasoning 时显示 "thinking..."，其他保持 "streaming…" -->
+                    <div class="text-xs text-gray-400 mb-1"
+                        x-text="_streamBlockType === 'reasoning' ? 'thinking...' : 'streaming…'"></div>
+                    <div id="stream_in" x-ref="stream_in" class="msg-content"></div>
                 </div>
             </div>
 
@@ -60,23 +50,32 @@
             <template x-for="item in pageItems" :key="item.g">
                 <div class="w-full px-6 py-2 msg-row">
                     <div class="max-w-2xl mx-auto">
+                        <!-- 流式 tool block（blockType=tool）：折叠展示（summary=工具名） -->
+                        <template x-if="item.msg.blockType === 'tool'">
+                            <details class="bg-neutral-950 border border-neutral-700 rounded-md px-3 py-2 text-sm">
+                                <summary class="cursor-pointer text-gray-300"
+                                    x-text="'🔧 ' + (item.msg.toolName || '工具')"></summary>
+                                <div class="msg-content mt-2 text-xs text-gray-400" x-text="item.msg.content"></div>
+                            </details>
+                        </template>
                         <!-- 普通消息（user/assistant/system）：统一样式，#序号 + role 小标签 -->
-                        <template x-if="item.msg.role !== 'tool'">
+                        <template x-if="item.msg.role !== 'tool' && item.msg.blockType !== 'tool'">
                             <div class="bg-neutral-800 rounded-lg px-4 py-3">
                                 <div class="text-xs text-gray-400 mb-1">
                                     <span class="text-neutral-600 mr-1" x-text="'#' + (item.g + 1)"></span>
                                     <span x-text="item.msg.role"></span>
                                 </div>
-                                <!-- content：string→纯文本；多模态数组→逐 part 渲染（text/image/file） -->
+                                <!-- content：string→markdown 渲染；多模态数组→逐 part 渲染（text/image/file） -->
                                 <template x-if="typeof item.msg.content === 'string'">
-                                    <div class="msg-content" x-text="item.msg.content"></div>
+                                    <div class="md-body" x-html="renderMd(item.msg.content)"></div>
                                 </template>
                                 <template x-if="Array.isArray(item.msg.content)">
                                     <div class="space-y-2">
+                                        <!-- Alpine x-for 的 template 只渲染第一个根元素，多元素必须用单个 div 包裹 -->
                                         <template x-for="(part, pi) in item.msg.content" :key="pi">
                                             <div>
-                                                <div class="msg-content" x-show="part.type === 'text'"
-                                                    x-text="part.text || ''"></div>
+                                                <div class="md-body" x-show="part.type === 'text'"
+                                                    x-html="renderMd(part.text || '')"></div>
                                                 <img x-show="part.type === 'image_url'"
                                                     :src="mediaSrc(part.image_url && part.image_url.url)"
                                                     class="max-w-full max-h-20 rounded-md" alt="image" />
@@ -187,14 +186,132 @@
                 editDraft: { role: "user", content: "" },
                 // ── 压缩 ──
                 compressing: false,
+                // ── 流式 block 处理（Option B：闭合 block 直接 push 进 messages，stream 元素只留当前 block）──
+                // reasoning 块丢弃（不渲染、不进静态）；text/tool 块 push 进 messages（tool 带 blockType）。
+                _streamBlockType: null, // 当前未闭合 block 类型
+                _streamBlockContent: "", // 当前未闭合 block 内容
+                _streamToolName: "", // 当前 tool block 的工具名
 
-                // ── 初始化：监听 params-updated 事件，更新全部 params ──
+                // ── 初始化：监听 params-updated + stream-start ──
                 init() {
                     window.addEventListener("params-updated", () => {
                         // 更新全部 params（workflow / compress_workflow / 其他）
                         Object.assign(this, __params);
                         this.updateMessages(__params.messages);
                     });
+                    // 流开始：接管 llm_chunk 做 block 解析
+                    window.addEventListener("stream-start", (e) => {
+                        this.onStreamStart(e.detail);
+                    });
+                },
+
+                // ── 流式 block 处理 ──
+                onStreamStart({ key, streamName }) {
+                    const st = __streams[key];
+                    if (!st) return;
+                    this.streaming = true;
+                    this._streamBlockType = null;
+                    this._streamBlockContent = "";
+                    this._streamToolName = "";
+                    // 接管 llm_chunk：解析 block 标记 + 累积当前 block（不再纯文本追加）
+                    st.handlers.llm_chunk = (ev) => this.onStreamChunk(ev.delta ?? "");
+                    // sse_close：闭合最后一个 block
+                    const origClose = st.handlers.sse_close;
+                    st.handlers.sse_close = () => {
+                        this.onStreamEnd();
+                        if (origClose) origClose();
+                    };
+                },
+
+                onStreamChunk(delta) {
+                    let text = delta;
+                    while (text.length > 0) {
+                        // block 开始标记
+                        const startM = text.match(/^\[\[block:(reasoning|text|tool)\]\]/);
+                        if (startM) {
+                            this.streaming = true;
+                            this.flushStreamBlock();
+                            this._streamBlockType = startM[1];
+                            this._streamBlockContent = "";
+                            this._streamToolName = "";
+                            text = text.slice(startM[0].length);
+                            continue;
+                        }
+                        // block 结束标记
+                        const endM = text.match(/^\[\[\/block\]\]/);
+                        if (endM) {
+                            this.flushStreamBlock();
+                            text = text.slice(endM[0].length);
+                            continue;
+                        }
+                        // 工具名标记
+                        const toolM = text.match(/^\[\[toolname\]\](.*?)\[\[\/toolname\]\]/);
+                        if (toolM) {
+                            this._streamToolName = toolM[1];
+                            text = text.slice(toolM[0].length);
+                            continue;
+                        }
+                        // 普通内容：追加到当前 block
+                        this._streamBlockContent += text;
+                        this.renderStreamBlock();
+                        break;
+                    }
+                },
+
+                flushStreamBlock() {
+                    if (!this._streamBlockType) return;
+                    const type = this._streamBlockType;
+                    const content = this._streamBlockContent;
+                    const toolName = this._streamToolName;
+                    this._streamBlockType = null;
+                    this._streamBlockContent = "";
+                    this._streamToolName = "";
+                    if (!content && !toolName) return;
+                    // reasoning：丢弃（不渲染、不进静态 messages，减少干扰）
+                    if (type === "reasoning") {
+                        // do nothing
+                    } else if (type === "text") {
+                        // trim 后为空则丢弃（LLM 常在 tool call 前发空白 text delta，避免插入空 assistant 消息）
+                        const trimmed = content.trim();
+                        if (!trimmed) return;
+                        this.messages.push({ role: "assistant", content: trimmed });
+                    } else if (type === "tool") {
+                        this.messages.push({ role: "assistant", content: content, blockType: "tool", toolName: toolName });
+                    }
+                    this.page = this.totalPages;
+                    this.scrollToBottom();
+                    // 清空 stream 元素（已移入 messages）
+                    if (this.$refs.stream_in) this.$refs.stream_in.innerHTML = "";
+                },
+
+                renderStreamBlock() {
+                    const el = this.$refs.stream_in;
+                    if (!el) return;
+                    if (!this._streamBlockType) {
+                        el.innerHTML = "";
+                        return;
+                    }
+                    // reasoning：#stream_in 留空（标签已显示 "thinking..."；思考内容闭合后丢弃，无特殊风格）
+                    if (this._streamBlockType === "reasoning") {
+                        el.innerHTML = "";
+                        return;
+                    }
+                    // trim 前导空白（LLM 常在消息开头发 \n\n，pre-wrap 会显示成空行；静态走 renderMd 会折叠，这里对齐）
+                    const content = this.escapeHtml(this._streamBlockContent.replace(/^\s+/, ""));
+                    if (this._streamBlockType === "tool") {
+                        el.innerHTML = `<details class="stream-block"><summary>${this.escapeHtml(this._streamToolName || "工具")}</summary><div class="msg-content">${content}</div></details>`;
+                    } else {
+                        el.innerHTML = `<div class="msg-content">${content}</div>`;
+                    }
+                },
+
+                onStreamEnd() {
+                    this.flushStreamBlock();
+                    this.streaming = false;
+                },
+
+                escapeHtml(s) {
+                    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
                 },
 
                 // ── 分页（页内倒序：最新在前，配合 flex-col-reverse 渲染） ──
@@ -292,7 +409,10 @@
                     this.editing = -1;
                     this.streaming = false;
                     this.compressing = false;
-                    if (this.$refs.stream_out) this.$refs.stream_out.innerHTML = "";
+                    // this._streamBlockType = null;
+                    // this._streamBlockContent = "";
+                    // this._streamToolName = "";
+                    if (this.$refs.stream_in) this.$refs.stream_in.innerHTML = "";
                     if (Array.isArray(newMessages)) this.messages = newMessages;
                     this.page = this.totalPages;
                     this.scrollToBottom();
@@ -304,10 +424,10 @@
                     await __runWorkflow(this.compress_workflow);
                 },
 
-                // ── 工作流（用 sandbox.js 包装的 __runWorkflow） ──
-                async runWorkflow(wid) {
+                // ── 聊天工作流（用 sandbox.js 包装的 __runWorkflow） ──
+                async runChat() {
                     this.streaming = true;
-                    await __runWorkflow(wid);
+                    await __runWorkflow(this.chat_workflow);
                 },
 
                 clearMessages() {
@@ -315,7 +435,10 @@
                     this.messages = [];
                     this.page = 1;
                     this.streaming = false;
-                    if (this.$refs.stream_out) this.$refs.stream_out.innerHTML = "";
+                    this._streamBlockType = null;
+                    this._streamBlockContent = "";
+                    this._streamToolName = "";
+                    if (this.$refs.stream_in) this.$refs.stream_in.innerHTML = "";
                     this.newMessages();
                 },
 

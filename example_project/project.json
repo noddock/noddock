@@ -1765,7 +1765,7 @@
           "start": [
             "output"
           ],
-          "stream_out": [
+          "stream_in": [
             "input"
           ]
         }
@@ -1793,7 +1793,7 @@
           "start": [
             "output"
           ],
-          "stream_out": [
+          "stream_in": [
             "input"
           ]
         }
@@ -1821,7 +1821,7 @@
           "start": [
             "output"
           ],
-          "stream_out": [
+          "stream_in": [
             "input"
           ]
         }
@@ -1849,7 +1849,7 @@
           "start": [
             "output"
           ],
-          "stream_out": [
+          "stream_in": [
             "input"
           ]
         }
@@ -1877,7 +1877,7 @@
           "start": [
             "output"
           ],
-          "stream_out": [
+          "stream_in": [
             "input"
           ]
         }
@@ -1941,7 +1941,7 @@
           "fromNode": "LLM--OpenAI--Chat_I1_E2",
           "fromParam": "stream_out",
           "toNode": "UI--Conversation_I1_E3",
-          "toParam": "stream_out"
+          "toParam": "stream_in"
         }
       ],
       "property": {

@@ -30,13 +30,20 @@
                 _ctx: null, _gain: null, _buf: null, _pos: 0,
                 _sampleRate: 0, _channels: 0, _bits: 0, _blockAlign: 0,
                 _playing: false, _timer: null, _hdrDone: false,
+                // 播放信息（回传给后端 param_info：start/end/interrupted）
+                _playbackStart: null, _playbackEnd: null, _interrupted: false,
 
-                destroy() { this.stopStream(); },
-
+                destroy() {
+                    // 有活跃流 → finish（interrupted）+ teardown；无流则跳过
+                    if (this._key) { this._finishPlayback(true); this._teardown(); }
+                },
 
                 startStream(payload) {
                     if (!payload || !payload.key) return;
-                    this.stopStream();
+                    // 同一时间只允许一个流：有旧流则先 finish（interrupted）+ teardown；无旧流跳过
+                    if (this._key) { this._finishPlayback(true); this._teardown(); }
+                    // 重置播放状态（新流独立跟踪）
+                    this._playbackStart = null; this._playbackEnd = null; this._interrupted = false;
                     this.status = "Connecting…";
                     this.playing = false;
                     this.elapsed = 0;
@@ -134,7 +141,7 @@
                     const t = Math.max(this._ctx.currentTime, this._pos);
                     src.start(t);
                     this._pos = t + buf.duration;
-                    if (!this._playing) { this._playing = true; this.playing = true; this.status = "Playing…"; this._startTimer(); }
+                    if (!this._playing) { this._playing = true; this.playing = true; this.status = "Playing…"; this._startTimer(); this._playbackStart = new Date().toISOString(); }
                 },
 
                 _pcmToFloat(pcm, ch) {
@@ -181,8 +188,27 @@
                             clearInterval(tick);
                             if (this._timer) { clearInterval(this._timer); this._timer = null; }
                             this.status = "Done";
+                            this._finishPlayback(false); // 自然播完
                         }
                     }, 200);
+                },
+
+                // 记录播放结束并发 EventHtmlDone 给后端（interrupted=true 被打断 / false 自然播完）。
+                // 仅在播放真正开始过（_playbackStart 非 null）且未记录过时才发。
+                _finishPlayback(interrupted) {
+                    if (this._playbackEnd || !this._playbackStart) return;
+                    this._playbackEnd = new Date().toISOString();
+                    this._interrupted = interrupted;
+                    const info = {
+                        start: this._playbackStart,
+                        end: this._playbackEnd,
+                        interrupted: this._interrupted,
+                    };
+                    fetch(`/project/${window.__pid}/html-done`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(info),
+                    }).catch(() => { });
                 },
                 toggle() {
                     if (!this._ctx) return;
@@ -192,7 +218,9 @@
                         this._ctx.resume(); this.playing = true; this.status = "Playing…";
                     }
                 },
-                stopStream() {
+                // 只清理资源（关 wails.Stream 连接 / AudioContext / 重置状态），不发 POST。
+                // 发 POST（_finishPlayback）由调用方（startStream/destroy）在确认有活跃流时决定。
+                _teardown() {
                     if (this._key) { __stopStream(this._key); this._key = null; }
                     if (this._timer) { clearInterval(this._timer); this._timer = null; }
                     if (this._ctx) {

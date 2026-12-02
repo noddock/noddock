@@ -146,6 +146,9 @@ func init() {
 				Stream:   streaming,
 				Tools:    tools,
 			}
+			if streaming {
+				reqBody.StreamOptions = &StreamOptions{IncludeUsage: true}
+			}
 			data, err := json.Marshal(reqBody)
 			if err != nil {
 				return fmt.Errorf("LLM OpenAI: failed to marshal request: %w", err)
@@ -216,6 +219,33 @@ func init() {
 				var agg []streamToolCall
 				streamFinished := false
 
+				// ===== block 状态机：把流式 delta 包成 [[block:xxx]]...[[/block]] =====
+				// 前端（conversation chatDemo）解析标记，闭合的 block 移入静态 messages，
+				// stream 元素只留当前未闭合 block。类型切换时自动闭合上一个、开新的。
+				var curBlock string // "", "reasoning", "text", "tool"
+				var curToolID string
+				closeBlock := func() {
+					if curBlock != "" {
+						out.SendSafe(nRT.GetRtCtx(), "[[/block]]")
+						curBlock = ""
+					}
+				}
+				openBlock := func(kind string) {
+					if curBlock == kind {
+						return
+					}
+					closeBlock()
+					switch kind {
+					case "reasoning":
+						out.SendSafe(nRT.GetRtCtx(), "[[block:reasoning]]")
+					case "text":
+						out.SendSafe(nRT.GetRtCtx(), "[[block:text]]")
+					case "tool":
+						out.SendSafe(nRT.GetRtCtx(), "[[block:tool]]")
+					}
+					curBlock = kind
+				}
+
 				for scanner.Scan() {
 					select {
 					case <-nRT.GetRtCtx().Done():
@@ -228,27 +258,52 @@ func init() {
 						streamFinished = true
 						break
 					}
-					if chunk == nil || len(chunk.Choices) == 0 {
+					if chunk == nil {
+						continue
+					}
+					if chunk.Usage != nil {
+						tokensJson, _ = json.Marshal(map[string]int{
+							"prompt_tokens":     chunk.Usage.PromptTokens,
+							"completion_tokens": chunk.Usage.CompletionTokens,
+							"total_tokens":      chunk.Usage.TotalTokens,
+						})
+					}
+					if len(chunk.Choices) == 0 {
 						continue
 					}
 					choice := chunk.Choices[0]
+					// 思考（reasoning）
+					if choice.Delta.ReasoningContent != "" {
+						openBlock("reasoning")
+						out.SendSafe(nRT.GetRtCtx(), choice.Delta.ReasoningContent)
+					}
+					// 正文（text）
 					if choice.Delta.Content != "" {
+						openBlock("text")
 						contentBuf.WriteString(choice.Delta.Content)
 						out.SendSafe(nRT.GetRtCtx(), choice.Delta.Content)
 					}
+					// 工具调用（tool）：新 tool ID 开新 block，工具名用 [[toolname]] 标记，参数逐 delta 发
 					if len(choice.Delta.ToolCalls) > 0 {
 						agg = accumulateToolCalls(agg, choice.Delta.ToolCalls)
 						for _, tc := range choice.Delta.ToolCalls {
-							if tc.ID != "" {
-								out.SendSafe(nRT.GetRtCtx(), "run tool "+tc.ID)
+							if tc.ID != "" && tc.ID != curToolID {
+								openBlock("tool")
+								curToolID = tc.ID
+								if tc.Function.Name != "" {
+									out.SendSafe(nRT.GetRtCtx(), "[[toolname]]"+tc.Function.Name+"[[/toolname]]")
+								}
+							}
+							if tc.Function.Arguments != "" {
+								out.SendSafe(nRT.GetRtCtx(), tc.Function.Arguments)
 							}
 						}
 					}
 					if choice.FinishReason == "tool_calls" || choice.FinishReason == "stop" {
 						streamFinished = true
-						break
 					}
 				}
+				closeBlock() // 流结束，闭合最后一个 block
 				if err := scanner.Err(); err != nil {
 					return err
 				}

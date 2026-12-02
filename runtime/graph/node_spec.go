@@ -35,6 +35,8 @@ type NodeRunTool interface {
 	GetRtCtx() context.Context
 	GetProjectDir() string
 	RunWorkflow(string) error
+	Interrupt(rollback bool)
+	WaitHtmlDone() (map[string]any, error)
 
 	RecourceHas(key string) bool
 	RecourceSet(res Resource)

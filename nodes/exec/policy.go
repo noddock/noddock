@@ -1,5 +1,14 @@
 package nodes
 
+// exec_safe 节点的白名单/权限/防逃逸逻辑（重新设计）。
+//
+// 设计要点：
+//   - 白名单以**节点参数**的方式构建（exec_safe 节点的 whitelist 参数，default 是 DefaultPolicies）。
+//   - permission 只用 **read/write**（不用 dangerous，rm 不放表里，用 trash 替代）。
+//   - **防逃逸检查所有参数**（不只 PathArgs）：任何参数是绝对路径或含 .. 都拦截。
+//     这样即使命令没设 PathArgs，绝对/相对路径也能被拦截。
+//   - policy/permission 触发时，exec_safe 节点 **set result 提示错误**（不是 run 抛错）。
+
 import (
 	"errors"
 	"fmt"

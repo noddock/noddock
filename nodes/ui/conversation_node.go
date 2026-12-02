@@ -20,8 +20,8 @@ func init() {
 		]`,
 		Connect: []graph.ParamConnect{graph.ConnInput, graph.ConnOutput},
 	}
-	param_stream_out := graph.Parameter{
-		ID:      "stream_out",
+	param_stream_in := graph.Parameter{
+		ID:      "stream_in",
 		Kind:    graph.ParamStream,
 		Default: graph.NewStream[string](),
 		Connect: []graph.ParamConnect{graph.ConnInput},
@@ -42,7 +42,7 @@ func init() {
 		Description: `A conversation UI node: manages messages, triggers run/compress workflows, streams LLM output. \n Compress: the button triggers compress_workflow; the actual processing (add prompt + LLM summary + replace) happens in that workflow.`,
 		Plist: []*graph.Parameter{
 			&param_messages,
-			&param_stream_out,
+			&param_stream_in,
 			&param_chat_workflow,
 			&param_compressWorkflow,
 		},
@@ -57,14 +57,14 @@ func init() {
 			ctx.Set(param_messages.ID, json.RawMessage(v))
 
 			// 2. LLM 流式预览：上游流打开时泵增量到 sandbox，流关闭即结束。
-			in := ctx.Get(param_stream_out.ID).(*graph.Stream[string])
+			in := ctx.Get(param_stream_in.ID).(*graph.Stream[string])
 			if !in.IsOpen() {
 				return nil
 			}
 
 			// 4. 通知前端 sandbox 建立 LLM 流式预览连接（经 Wails Stream）
 			nodeKey := fmt.Sprintf("chat_stream_%s", uuid.New())
-			nRT.NotifySiblingsNewStream(nodeKey, param_stream_out.ID)
+			nRT.NotifySiblingsNewStream(nodeKey, param_stream_in.ID)
 
 			inCh := in.Subscribe()
 			in.Ready()

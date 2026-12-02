@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"sort"
 	"strings"
 	"time"
 
@@ -39,7 +38,7 @@ func init() {
 	manager.Register(&graph.NodeSpec{
 		ID:          "DB--Context",
 		Name:        "DB Context",
-		Description: `LLM context storage. Write if "write" input is connected (OpenAI []message, role auto-detects user/system/assistant/tool); read (OpenAI messages, time-ordered) if "read" output is connected.`,
+		Description: `LLM context storage (one row per message, append-only). Write if "write" input is connected (OpenAI []message); read (OpenAI messages, id-ordered) if "read" output is connected. Columns role/content/tool_calls/tool_call_id allow direct SQL querying.`,
 		Plist: []*graph.Parameter{
 			&paramDbAddr,
 			&paramWrite,
@@ -95,7 +94,7 @@ func init() {
 	})
 }
 
-// writeMessages 把 OpenAI []message 逐条转成 db 格式保存。
+// writeMessages 把 OpenAI []message 逐条存一行（一行 = 一条完整消息）。
 func writeMessages(nRT graph.NodeRunTool, conn *dbConn, input json.RawMessage, now string) error {
 	var messages []struct {
 		Role       string           `json:"role"`
@@ -108,106 +107,61 @@ func writeMessages(nRT graph.NodeRunTool, conn *dbConn, input json.RawMessage, n
 	}
 
 	for _, msg := range messages {
-		if msg.Role == "tool" {
-			// tool result：UPDATE 对应行（message_id=tool_call_id）的 response。
-			var contentStr string
-			_ = json.Unmarshal(msg.Content, &contentStr) // JSON string→纯字符串（null→""）
-			if _, err := conn.exec(nRT.GetRtCtx(),
-				fmt.Sprintf("UPDATE %s SET response_content = ?, response_created = ? WHERE message_id = ?", contextTable),
-				[]any{contentStr, now, msg.ToolCallID}); err != nil {
+		toolCallsStr := ""
+		if len(msg.ToolCalls) > 0 {
+			b, err := json.Marshal(msg.ToolCalls)
+			if err != nil {
 				return err
 			}
-			continue
+			toolCallsStr = string(b)
 		}
-
-		// assistant 带 tool_calls：每个 tool call 独立存一行（content 丢弃，通常只是描述无意义）。
-		if msg.Role == "assistant" && len(msg.ToolCalls) > 0 {
-			for _, tc := range msg.ToolCalls {
-				tcJSON, err := json.Marshal(tc)
-				if err != nil {
-					return err
-				}
-				if _, err := conn.exec(nRT.GetRtCtx(),
-					fmt.Sprintf("INSERT INTO %s (message_id, request_owner, request_content, request_created) VALUES (?, ?, ?, ?)", contextTable),
-					[]any{tc.ID, "assistant", string(tcJSON), now}); err != nil {
-					return err
-				}
-			}
-			continue
-		}
-
-		// user/system/assistant（无 tool_calls）：INSERT 一行（request）。
-		messageID := fmt.Sprintf("msg_%d", time.Now().UnixNano())
-		var contentStr string
-		_ = json.Unmarshal(msg.Content, &contentStr) // JSON string→纯字符串（null→""）
 		if _, err := conn.exec(nRT.GetRtCtx(),
-			fmt.Sprintf("INSERT INTO %s (message_id, request_owner, request_content, request_created) VALUES (?, ?, ?, ?)", contextTable),
-			[]any{messageID, msg.Role, contentStr, now}); err != nil {
+			fmt.Sprintf("INSERT INTO %s (role, content, tool_calls, tool_call_id, created) VALUES (?, ?, ?, ?, ?)", contextTable),
+			[]any{msg.Role, contentToString(msg.Content), toolCallsStr, msg.ToolCallID, now}); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-// readMessages 读取全量（按时间排序），转成 OpenAI 格式 messages 输出到 read 参数。
+// readMessages 按 id 顺序读出全量，拼回 OpenAI []message 输出到 read 参数。
 func readMessages(ctx *graph.Context, nRT graph.NodeRunTool, conn *dbConn) error {
 	out, err := conn.query(nRT.GetRtCtx(),
-		fmt.Sprintf("SELECT message_id, request_owner, request_content, response_content, request_created, response_created FROM %s", contextTable),
+		fmt.Sprintf("SELECT role, content, tool_calls, tool_call_id FROM %s ORDER BY id", contextTable),
 		nil)
 	if err != nil {
 		return err
 	}
 
-	type event struct {
-		timestamp string
-		message   map[string]any
-	}
-	events := make([]event, 0)
+	messages := make([]map[string]any, 0)
 	for _, row := range out["rows"].([]map[string]any) {
-		messageID := ctxToStr(row["message_id"])
-		requestOwner := ctxToStr(row["request_owner"])
-		requestContent := ctxToStr(row["request_content"])
-		responseContent := ctxToStr(row["response_content"])
-		requestCreated := ctxToStr(row["request_created"])
-		responseCreated := ctxToStr(row["response_created"])
-
-		if requestContent != "" {
-			events = append(events, event{requestCreated, requestToOpenAI(requestOwner, requestContent)})
+		role := ctxToStr(row["role"])
+		m := map[string]any{"role": role, "content": ctxToStr(row["content"])}
+		if tc := ctxToStr(row["tool_calls"]); tc != "" {
+			var tcs []graph.ToolCall
+			if err := json.Unmarshal([]byte(tc), &tcs); err == nil {
+				m["tool_calls"] = tcs
+			}
 		}
-		if responseContent != "" {
-			events = append(events, event{responseCreated, responseToOpenAI(messageID, responseContent)})
+		if id := ctxToStr(row["tool_call_id"]); id != "" {
+			m["tool_call_id"] = id
 		}
-	}
-	sort.SliceStable(events, func(i, j int) bool { return events[i].timestamp < events[j].timestamp })
-
-	messages := make([]map[string]any, 0, len(events))
-	for _, e := range events {
-		messages = append(messages, e.message)
+		messages = append(messages, m)
 	}
 	ctx.Set("read", tool.Any2JsonRaw(messages))
 	return nil
 }
 
-// requestToOpenAI 把 request 转成 OpenAI 消息。
-// tool call（request_content 可解析为 ToolCall 且有 id）→ assistant + tool_calls（单条）；
-// 否则按 owner 前缀定 role，content 原样。
-func requestToOpenAI(requestOwner, requestContent string) map[string]any {
-	var tc graph.ToolCall
-	if err := json.Unmarshal([]byte(requestContent), &tc); err == nil && tc.ID != "" {
-		return map[string]any{"role": "assistant", "tool_calls": []any{tc}}
+// contentToString 把 JSON content 转纯字符串（string→字符串，null/空→""，其他→原 JSON）。
+func contentToString(content json.RawMessage) string {
+	if len(content) == 0 {
+		return ""
 	}
-	role := "assistant"
-	if strings.HasPrefix(requestOwner, "user") {
-		role = "user"
-	} else if strings.HasPrefix(requestOwner, "system") {
-		role = "system"
+	var s string
+	if err := json.Unmarshal(content, &s); err == nil {
+		return s
 	}
-	return map[string]any{"role": role, "content": requestContent}
-}
-
-// responseToOpenAI 把 response 转成 OpenAI tool 消息。
-func responseToOpenAI(messageID, responseContent string) map[string]any {
-	return map[string]any{"role": "tool", "tool_call_id": messageID, "content": responseContent}
+	return string(content)
 }
 
 // ctxToStr 把 any 转成 string（nil→""）。
@@ -221,17 +175,16 @@ func ctxToStr(v any) string {
 	return fmt.Sprintf("%v", v)
 }
 
-// ensureContextTable 建表（如果不存在）。以 message 为行单位。
+// ensureContextTable 建表（如果不存在）。一行 = 一条消息。
 func ensureContextTable(ctx context.Context, conn *dbConn) error {
 	_, err := conn.exec(ctx, `
 CREATE TABLE IF NOT EXISTS `+contextTable+` (
-	id 					INTEGER PRIMARY KEY AUTOINCREMENT,
-	message_id 			TEXT NOT NULL,
-	request_owner 		TEXT NOT NULL,
-	request_content 	TEXT NOT NULL DEFAULT '',
-	response_content 	TEXT NOT NULL DEFAULT '',
-	request_created 	TEXT NOT NULL,
-	response_created 	TEXT NOT NULL DEFAULT ''
+	id           INTEGER PRIMARY KEY AUTOINCREMENT,
+	role         TEXT NOT NULL,
+	content      TEXT NOT NULL DEFAULT '',
+	tool_calls   TEXT NOT NULL DEFAULT '',
+	tool_call_id TEXT NOT NULL DEFAULT '',
+	created      TEXT NOT NULL
 );`, nil)
 	return err
 }

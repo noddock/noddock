@@ -11,5 +11,6 @@ import (
 	_ "github.com/noddock/noddock/nodes/logic"
 	_ "github.com/noddock/noddock/nodes/mcp"
 	_ "github.com/noddock/noddock/nodes/stream"
+	_ "github.com/noddock/noddock/nodes/system"
 	_ "github.com/noddock/noddock/nodes/ui"
 )

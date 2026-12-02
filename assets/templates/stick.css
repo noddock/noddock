@@ -1,0 +1,6 @@
+.window-resizable {
+    --wails-resize: all;
+}
+.window-draggable {
+    --wails-draggable: drag;
+}

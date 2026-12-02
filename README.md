@@ -46,7 +46,7 @@ The noddock application is distributed via GitHub Releases:
 
 | Path               | What it is                                                                                                                                |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `nodes/`           | Built-in node implementations (LLM, MCP, exec, db, json, logic, stream, audio, image, ui, core).                                          |
+| `nodes/`           | Built-in node implementations (LLM, MCP, exec, db, json, logic, stream, audio, image, ui, core, system).                                   |
 | `runtime/`         | Mock runtime: node spec/parameter/context/stream types, registry, and a single-node runner.                                               |
 | `cmd/noddock/`     | Sample program: runs one node (Json--InlineJS demo) and prints the resulting context.                                                     |
 | `example_project/` | The sample project shipped with the app, including the reference workflows mentioned in the tutorial.                                     |

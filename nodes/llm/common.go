@@ -22,7 +22,13 @@ type payload struct {
 	MaxTokens      int               `json:"max_tokens,omitempty"`
 	Temperature    float64           `json:"temperature,omitempty"`
 	Stream         bool              `json:"stream,omitempty"`
+	StreamOptions  *StreamOptions    `json:"stream_options,omitempty"`
 	Tools          []json.RawMessage `json:"tools,omitempty"`
+}
+
+// StreamOptions 流式选项。IncludeUsage 让流末尾多一个带 usage 的 chunk（choices 为空）。
+type StreamOptions struct {
+	IncludeUsage bool `json:"include_usage"`
 }
 
 // PayMessage 是 OpenAI 消息格式。
@@ -60,11 +66,18 @@ type streamChunk struct {
 		Index        int    `json:"index"`
 		FinishReason string `json:"finish_reason"`
 		Delta        struct {
-			Role      string           `json:"role,omitempty"`
-			Content   string           `json:"content,omitempty"`
-			ToolCalls []streamToolCall `json:"tool_calls,omitempty"`
+			Role             string           `json:"role,omitempty"`
+			Content          string           `json:"content,omitempty"`
+			ReasoningContent string           `json:"reasoning_content,omitempty"`
+			ToolCalls        []streamToolCall `json:"tool_calls,omitempty"`
 		} `json:"delta"`
 	} `json:"choices"`
+	// Usage 仅在流末尾的 chunk 携带（需请求开 stream_options.include_usage），choices 为空。
+	Usage *struct {
+		PromptTokens     int `json:"prompt_tokens"`
+		CompletionTokens int `json:"completion_tokens"`
+		TotalTokens      int `json:"total_tokens"`
+	} `json:"usage,omitempty"`
 }
 
 // streamToolCall 是流式响应中的 tool_calls 分片（带 index，用于按序聚合）。

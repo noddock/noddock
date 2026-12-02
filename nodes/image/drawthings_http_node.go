@@ -31,6 +31,7 @@ func init() {
 	}
 	param_init_images := graph.Parameter{
 		ID:      "init_images",
+		Name:    "image path",
 		Kind:    graph.ParamString,
 		Default: "",
 		Connect: []graph.ParamConnect{graph.ConnInput},
@@ -134,6 +135,7 @@ func init() {
 			&param_output,
 		},
 		Run: func(ctx *graph.Context, nRT graph.NodeRunTool) error {
+			defer ctx.Set(param_init_images.ID, "")
 			port := ctx.Get(param_port.ID).(string)
 			model := ctx.Get(param_model.ID).(string)
 			sampler := ctx.Get(param_sampler.ID).(string)

@@ -46,8 +46,9 @@ func (c *mcpConn) Close() error {
 
 // server name → connection
 type mcpResource struct {
-	Conns map[string]*mcpConn
-	id    string // 资源标识（= 资源表 key）
+	Conns   map[string]*mcpConn
+	InitErr map[string]string // server → 初始化错误（连接/拉取 tools 失败时记录，供 call 时透出真实原因）
+	id      string            // 资源标识（= 资源表 key）
 }
 
 func (r *mcpResource) ID() string { return r.id }
@@ -121,17 +122,27 @@ func init() {
 				var err error
 				res, err = initMcpServers(ctx, nRT)
 				if err != nil {
-					return err
+					if res == nil {
+						return err // config 错误（格式错/无 mcpServers/缺 command|url），节点失败
+					}
+					return nil
 				}
 				res.id = id
 				nRT.RecourceSet(res)
 			}
 
-			// 2. 解析 call（放在取 resource 后面）
+			// 2. 解析 call
 			callRaw, _ := ctx.Get("call").(json.RawMessage)
+			var probe graph.ToolCall
+			if len(callRaw) > 0 && string(callRaw) != "null" {
+				_ = json.Unmarshal(callRaw, &probe)
+			}
+			if probe.Function.Name == "" {
+				return nil // 空 call = 仅初始化
+			}
 			call, err := graph.ParseToolCall(callRaw)
 			if err != nil {
-				ctx.Set("result", tool.Any2JsonRaw(map[string]any{"status": "error", "code": "MCP_INIT_ONLY", "error": "call is empty or invalid: " + err.Error()}))
+				ctx.Set("result", tool.Any2JsonRaw(map[string]any{"status": "error", "code": "MCP_BAD_CALL", "error": "call is invalid: " + err.Error()}))
 				return nil
 			}
 
@@ -152,7 +163,11 @@ func init() {
 
 			conn, ok := res.Conns[server]
 			if !ok || conn.Session == nil {
-				ctx.Set("result", tool.Any2JsonRaw(map[string]any{"status": "error", "code": "MCP_NO_CONN", "error": fmt.Sprintf("server %q not connected (check config / init status)", server), "call_id": call.ID}))
+				errMsg := fmt.Sprintf("server %q not connected (check config / init status)", server)
+				if initErr, hasErr := res.InitErr[server]; hasErr {
+					errMsg = fmt.Sprintf("server %q init failed: %s", server, initErr)
+				}
+				ctx.Set("result", tool.Any2JsonRaw(map[string]any{"status": "error", "code": "MCP_NO_CONN", "error": errMsg, "call_id": call.ID}))
 				return nil
 			}
 
@@ -202,7 +217,7 @@ func initMcpServers(ctx *graph.Context, nRT graph.NodeRunTool) (*mcpResource, er
 		return nil, fmt.Errorf("Mcp config has no mcpServers")
 	}
 
-	res := &mcpResource{Conns: map[string]*mcpConn{}}
+	res := &mcpResource{Conns: map[string]*mcpConn{}, InitErr: map[string]string{}}
 	tools := []map[string]any{}
 	statuses := []map[string]any{}
 	allOK := true
@@ -214,7 +229,11 @@ func initMcpServers(ctx *graph.Context, nRT graph.NodeRunTool) (*mcpResource, er
 		var transport mcp.Transport
 		switch {
 		case sc.Command != "":
-			cmd := graph.NewCmd(context.Background(), sc.Command, sc.Args...)
+			shellCmd := shellQuote(sc.Command)
+			for _, a := range sc.Args {
+				shellCmd += " " + shellQuote(a)
+			}
+			cmd := graph.NewShellCmd(context.Background(), shellCmd, nRT.GetProjectDir())
 			envs := os.Environ()
 			for k, v := range sc.Env {
 				envs = append(envs, k+"="+v)
@@ -237,6 +256,7 @@ func initMcpServers(ctx *graph.Context, nRT graph.NodeRunTool) (*mcpResource, er
 		cancel()
 		if cerr != nil {
 			statuses = append(statuses, map[string]any{"server": name, "ok": false, "error": cerr.Error()})
+			res.InitErr[name] = cerr.Error()
 			allOK = false
 			continue
 		}
@@ -263,6 +283,7 @@ func initMcpServers(ctx *graph.Context, nRT graph.NodeRunTool) (*mcpResource, er
 		listCancel()
 		if lerr != nil {
 			statuses = append(statuses, map[string]any{"server": name, "ok": false, "error": lerr.Error()})
+			res.InitErr[name] = lerr.Error()
 			allOK = false
 			continue
 		}
@@ -290,7 +311,15 @@ func initMcpServers(ctx *graph.Context, nRT graph.NodeRunTool) (*mcpResource, er
 	}
 	ctx.Set("result", tool.Any2JsonRaw(out))
 
+	if len(res.Conns) == 0 {
+		return res, fmt.Errorf("MCP: all servers failed to connect (see result.servers for details)")
+	}
 	return res, nil
+}
+
+// shellQuote 把字符串安全地引用为单个 shell 词（单引号包裹，内部单引号转义），
+func shellQuote(s string) string {
+	return "'" + strings.ReplaceAll(s, "'", `'\''`) + "'"
 }
 
 type mcpHeaderTransport struct {

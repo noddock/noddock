@@ -13,6 +13,8 @@ type ExecIn struct {
 	Args    []string `json:"args"`
 }
 
+// lockedBuffer 是并发安全的 bytes.Buffer。exec 的 stdout/stderr 由不同 goroutine 写入，
+// 指向同一实例时按到达顺序交错，保留真实终端顺序（DSH/zsh 风格）。
 type lockedBuffer struct {
 	mu  sync.Mutex
 	buf bytes.Buffer
