@@ -56,7 +56,11 @@ func (k ParamKind) Cast(v any) (any, error) {
 			return t, nil
 		case int64:
 			return int(t), nil
+		case int32:
+			return int(t), nil
 		case float64:
+			return int(t), nil
+		case float32:
 			return int(t), nil
 		case string:
 			i, err := strconv.Atoi(strings.TrimSpace(t))
@@ -71,7 +75,13 @@ func (k ParamKind) Cast(v any) (any, error) {
 		switch t := v.(type) {
 		case float64:
 			return t, nil
+		case float32:
+			return float64(t), nil
 		case int:
+			return float64(t), nil
+		case int64:
+			return float64(t), nil
+		case int32:
 			return float64(t), nil
 		case string:
 			f, err := strconv.ParseFloat(strings.TrimSpace(t), 64)
