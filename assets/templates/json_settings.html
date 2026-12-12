@@ -1,0 +1,92 @@
+<head>
+    <link rel="stylesheet" href="/assets/output.css" />
+    <!-- alpine -->
+    <script defer src="/assets/js_ext/alpine@3.14.8.min.js"></script>
+</head>
+
+<body class="bg-white text-gray-900 h-screen overflow-hidden" x-data="jsonSettingsDemo(__params)">
+    <div class="flex flex-col h-full">
+        <!-- ═══════════ 顶栏：标题 ═══════════ -->
+        <div class="h-14 border-b border-gray-200 flex items-center px-6 gap-3 text-sm bg-gray-50">
+            <span class="font-bold text-gray-900">Settings</span>
+            <span class="text-gray-400 text-xs" x-text="Object.keys(form).length + ' field(s)'"></span>
+        </div>
+
+        <!-- ═══════════ 表单区 ═══════════ -->
+        <div class="flex-1 overflow-y-auto px-6 py-6">
+            <div class="max-w-xl mx-auto">
+                <!-- 空状态 -->
+                <div class="text-center text-gray-400 pt-12" x-show="Object.keys(form).length === 0">
+                    No fields — set the JSON with pre-configured keys (e.g. {"id":"", "token":0}).
+                    workflow name must be "settings_workflow" to apply the result
+
+                </div>
+                <!-- 表单字段（按 JSON key 顺序） -->
+                <div class="space-y-4" x-show="Object.keys(form).length > 0">
+                    <template x-for="(value, key) in form" :key="key">
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-sm font-medium text-gray-700" :title="key" x-text="key"></label>
+                            <!-- string → text input -->
+                            <input type="text" x-show="typeof value === 'string'" x-model="form[key]"
+                                class="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+                            <!-- number → number input -->
+                            <input type="number" x-show="typeof value === 'number'" x-model.number="form[key]"
+                                class="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+                            <!-- boolean → checkbox -->
+                            <label class="flex items-center gap-2 cursor-pointer" x-show="typeof value === 'boolean'">
+                                <input type="checkbox" x-model="form[key]"
+                                    class="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
+                                <span class="text-sm text-gray-600" x-text="value ? 'Yes' : 'No'"></span>
+                            </label>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════ 底栏：Save & Run ═══════════ -->
+        <div class="border-t border-gray-200 px-6 py-4 bg-gray-50 flex justify-end">
+            <button
+                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg whitespace-nowrap text-sm font-medium"
+                @click="save()">Apply</button>
+        </div>
+    </div>
+
+    <script>
+        function jsonSettingsDemo(params) {
+            return {
+                ...params,
+                form: {},
+                // ── 初始化：解析 JSON → 表单 ──
+                init() {
+                    this.loadForm();
+                    window.addEventListener("params-updated", () => {
+                        this.json = __params.json;
+                        this.loadForm();
+                    });
+                },
+                // ── 解析 JSON 字符串 → 表单对象（保留 key 顺序） ──
+                loadForm() {
+                    try {
+                        const raw = this.json;
+                        const obj = typeof raw === "string" ? JSON.parse(raw) : raw;
+                        if (obj && typeof obj === "object" && !Array.isArray(obj)) {
+                            this.form = { ...obj };
+                        } else {
+                            this.form = {};
+                        }
+                    } catch (e) {
+                        console.warn("[json_settings] invalid JSON:", e);
+                        this.form = {};
+                    }
+                },
+                // ── 保存：更新 JSON + 运行固定工作流 "settings_workflow" ──
+                async save() {
+                    const jsonStr = JSON.stringify(this.form);
+                    await __setValue("json", jsonStr);
+                    await __runWorkflow("settings_workflow");
+                },
+            };
+        }
+    </script>
+</body>

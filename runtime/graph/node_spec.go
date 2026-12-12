@@ -36,6 +36,7 @@ type NodeRunTool interface {
 	GetProjectDir() string
 	RunWorkflow(string) error
 	Interrupt(rollback bool)
+	Save() error
 	WaitHtmlDone() (map[string]any, error)
 
 	RecourceHas(key string) bool

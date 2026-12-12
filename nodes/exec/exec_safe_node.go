@@ -1,3 +1,5 @@
+//go:build !android && !ios
+
 package nodes
 
 import (
@@ -38,6 +40,12 @@ func init() {
 		Selections: []string{"read", "write"},
 	}
 
+	paramWorkspace := graph.Parameter{
+		ID:      "workspace",
+		Kind:    graph.ParamString,
+		Default: "",
+	}
+
 	paramLog := graph.Parameter{
 		ID:      "log",
 		Kind:    graph.ParamString,
@@ -49,11 +57,12 @@ func init() {
 		ID:                 "Exec--ExecSafe",
 		RequiredPermission: graph.PermissionDangerous,
 		Name:               "Exec Safe",
-		Description:        `Executes a shell command locally with whitelist + permission + escape prevention \n input: {"command":"ls","args":["-la"]} \n log: combined stdout+stderr (interleaved); trailing [exit code: N] only when non-zero. \n Note: the input is command+args (NOT a full command, to prevent pipe bypass); the whitelist parameter defaults to the built-in safe commands (check in Whitelist ); no absolute path, no .. (checks all args); a policy violation puts the error in log with exit_code=126 and does not abort the run; use command='__list__' to list available commands. \n If you wish to edit your own whitelist, be careful when adding commands like python or npx which allow llm writes and runs script to escape the white list.`,
+		Description:        `Executes a shell command locally with whitelist + permission + escape prevention \n input: {"command":"ls","args":["-la"]} .`,
 		Plist: []*graph.Parameter{
 			&paramInput,
 			&paramWhitelist,
 			&paramPermission,
+			&paramWorkspace,
 			&paramLog,
 		},
 		Run: func(ctx *graph.Context, nRT graph.NodeRunTool) error {
@@ -101,9 +110,11 @@ func init() {
 				return nil
 			}
 
-			// 6. execute (local).
+			// 6. execute (local). workspace 参数指定工作目录（空=project 工作区）。
+			workspace := ctx.Get(paramWorkspace.ID).(string)
+			workDir := resolveWorkspaceDir(nRT, workspace)
 			cmd := graph.NewCmd(nRT.GetRtCtx(), command, args...)
-			cmd.Dir = nRT.GetProjectDir()
+			cmd.Dir = workDir
 			var logBuf lockedBuffer
 			cmd.Stdout = &logBuf
 			cmd.Stderr = &logBuf // 同一 buffer → stdout/stderr 按到达顺序交错
@@ -116,7 +127,7 @@ func init() {
 					return err
 				}
 			}
-			logText := string(graph.FixEncoding([]byte(logBuf.String())))
+			logText := truncateLog(string(graph.FixEncoding([]byte(logBuf.String()))))
 			if exitCode != 0 {
 				logText += fmt.Sprintf("\n[exit code: %d]", exitCode)
 			}

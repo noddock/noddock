@@ -6,6 +6,7 @@ import (
 	_ "github.com/noddock/noddock/nodes/db"
 	_ "github.com/noddock/noddock/nodes/exec"
 	_ "github.com/noddock/noddock/nodes/image"
+	_ "github.com/noddock/noddock/nodes/internet"
 	_ "github.com/noddock/noddock/nodes/json"
 	_ "github.com/noddock/noddock/nodes/llm"
 	_ "github.com/noddock/noddock/nodes/logic"

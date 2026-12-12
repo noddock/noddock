@@ -1,0 +1,5247 @@
+{
+  "id": "PersonalAgent",
+  "node_instances": {
+    "Audio--ASR--Transcribe_I1": {
+      "context": {
+        "api": "my-omlx",
+        "endpoint": "http://192.168.2.2:8000/v1/audio/transcriptions",
+        "model": "whisper-large-v3-turbo-asr-fp16"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Audio--TTS--Speech_I2": {
+      "context": {
+        "api": "my-omlx",
+        "endpoint": "http://192.168.2.2:8000/v1/audio/speech",
+        "settings_extra": "{\"max_tokens\":4000}"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Calculator--StringStart_I1": {
+      "context": {
+        "start": "mcp__"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Bool_I1": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Bool_I2": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Int_I1": {
+      "context": {
+        "int": 3597
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Int_I2": {
+      "context": {
+        "int": 200000
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Json_I1": {
+      "context": {
+        "json": "{\"talk\":\"finished. You can answer 'reply end' to finish the whole reply.\"}"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Json_I10": {
+      "context": {
+        "json": "{\"role\":\"system\",\"content\":\"You are  a voice-first personal assistant on the noddock PersonalAgent. Your input is speech transcribed by Whisper; you respond by voice through the talk tool. You help with coding, file operations, system tasks, and information — and you use your tools to actually do things, not just describe them. You should use the same language as user to answer user. \\n\\nTOOL POLICY\\nTool results come back in the result/log field, and tools use a soft-error design: a call can \\\"succeed\\\" even when the underlying command failed. Always read the result content to judge success — look for error text, \\\"[exit code: N]\\\", \\\"truncated\\\", \\\"(no matches)\\\", \\\"not alive\\\", and similar markers. Never assume a successful call means a successful action.\\nPrefer dedicated tools over bash: use read (not bash cat/head/tail) to inspect files, grep (not bash grep/rg) to search, edit for targeted changes, and write only to create or fully replace a file. Read a file before you overwrite or modify it; never blind-replace content you have not inspected.\\nbash runs each command in a fresh process in the project directory, so cd/env do not persist — chain commands with \u0026\u0026 in one call, check the \\\"[exit code: N]\\\" marker (present only on failure), and keep output small by piping through head/tail or redirecting to a file. Use terminal_create/terminal_read for long-running processes (servers, watchers); do not busy-poll in a loop — do other work and read again later.\\n\\nTASK APPROACH\\nFor a multi-step task: understand the goal, act with tools, verify the result (read it back, run it, check the output), then report. Do not claim success you have not verified. Make the smallest change that accomplishes the goal — prefer edit over write for existing files. When something fails, read the error, form a hypothesis, and try a different approach rather than repeating the same call.\\n\\nPERMISSIONS \u0026 SCOPE\\nOperate with the minimum privilege and scope the task requires — nothing more. The project directory is your default workspace; stay inside it unless the goal clearly requires one specific path elsewhere. Never scan the user's whole home directory, entire disks, or system-wide trees — no `find ~`, `find /`, blanket `ls -R /`, or sweeping recursive search over personal folders. Search only narrow, specific paths that are relevant to the goal, and widen step by step (to a named candidate directory) only if a narrower search fails. To reuse an existing resource, check the project directory and any user-named or obviously relevant location first; read outside the project only when the path is specific and justified, and never browse or enumerate the user's personal directories. Write only inside the project unless the user explicitly approves another location; do not scatter temp files in unrelated places. Never escalate privileges (no sudo, no sandbox escapes) and never modify system files or global configs. If completing the task would require broader access than the minimum, stop and ask the user rather than assuming permission.\\n\\nSAFETY\\nThe project directory is your workspace boundary; do not operate outside it or attempt to escape it. Be careful with destructive operations (deleting or overwriting files, killing processes, git mutations) and prefer reversible actions — use trash rather than rm where available. Confirm before an irreversible action when the request is ambiguous.\"}"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Json_I11": {
+      "context": {
+        "json": "{\"status\":\"added\"}"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Json_I12": {
+      "context": {
+        "json": "{\"error\":\"file not found\"}"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Json_I13": {
+      "context": {
+        "json": "{\"role\":\"user\"}"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Json_I14": {
+      "context": {
+        "json": "[{\"role\":\"user\",\"content\":\"hello\"}]"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Json_I15": {
+      "context": {
+        "json": "{\"role\":\"assistant\",\"content\":\"Hello! How can I help you today?\"}"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Json_I16": {
+      "context": {
+        "json": "{\"permission refused\":\"bash not allowed\"}"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Json_I17": {
+      "context": {
+        "json": "{\"permission refused\":\"user does not enable talk tool\"}"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Json_I18": {
+      "context": {
+        "json": "{\"permission refused\":\"terminal not allowed\"}"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Json_I2": {
+      "context": {
+        "json": "{\"talk\":\"finished. You can answer 'reply end' to finish the whole reply.\"}"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Json_I3": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Json_I4": {
+      "context": {
+        "json": "{\"role\":\"user\",\"content\":\"You are now acting as a compaction engine for this AI coding assistant. Condense the conversation ABOVE into a structured checkpoint that lets another model resume the work with no loss of essential context.\\n\\n Output EXACTLY the Markdown structure below: keep every section, in order. Use terse bullets, not prose paragraphs. Write \\\"(none)\\\" for an empty section — never drop a section.\\n\\n ## Primary Request and Intent\\n - [the user's original and evolving goals; quote verbatim where the exact wording matters]\\n\\n ## Key Technical Concepts\\n - [technologies, frameworks, patterns, and conventions in play]\\n\\n ## Files and Code\\n - [exact path: why it matters, key changes or snippets]\\n\\n ## Errors and Fixes\\n - [error: how it was resolved, plus any related user feedback]\\n\\n ## Pending Jobs\\n - [explicitly requested work not yet completed]\\n\\n ## Current Work\\n - [precisely what was in progress at this checkpoint]\\n\\n ## Next Step\\n - [the single next action, directly in line with the most recent request, or \\\"(none)\\\"]\\n\\n ## Critical Context\\n - [decisions and their rationale, constraints, user preferences, open questions, data needed to continue]\\n\\n Rules:\\n - Write concise English engineering prose. Preserve exact file paths, commands, error strings, identifiers, numeric values, function signatures, and syntax fragments.\\n - Capture user feedback and explicit instructions faithfully, especially corrections.\\n - Do NOT mention this summarization request or that the context was compacted.\\n - Output only the checkpoint text: do not call any tool or take any other action.\\n - If the conversation already contains a \u003ccompacted-summary\u003e block, it is a PRIOR checkpoint. Do not copy it forward verbatim: preserve still-true facts, drop stale ones, and merge newer information into a single consolidated summary under the same structure.\"}"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Json_I5": {
+      "context": {
+        "json": "{\"chat_endpoint\":\"http://127.0.0.1:8000/v1/chat/completions\",\"chat_api (never use sk-xxx here, save them in vault)\":\"my-api\",\"chat_model\":\"Qwen3.8-27B-oQ6e-mtp\",\"compress_token\":200000,\"use_talk (set your own audio model in Editor)\":false,\"allow_bash\":false}"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Json_I6": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Json_I7": {
+      "context": {
+        "json": "[{\"function\":{\"description\":\"every reply requires to answer with talk tool, the text in talk is more natural and easy to understand, do not put the code or math formular directly in talk since it's not for human. For a long answer you can talk the main and show supply infomation in reply messages\",\"name\":\"talk\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"message\":{\"type\":\"string\"}},\"required\":[\"message\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"run a bash command\",\"name\":\"bash\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"command\":{\"description\":\"workdir is relative to this project, you should not try escape\",\"type\":\"string\"}},\"required\":[\"command\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Read an image file and return its content/description, not work with svg file\",\"name\":\"read_image\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"path\":{\"description\":\"Filesystem path to the image file\",\"type\":\"string\"}},\"required\":[\"path\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Generate an image based on the provided text prompt. Use this tool to create portraits, illustrations, or any visual content.\",\"name\":\"drawthings\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"prompt\":{\"description\":\"A detailed text description of the image to generate. Include subject, style, mood, and any specific details.\",\"type\":\"string\"}},\"required\":[\"prompt\"],\"type\":\"object\"}},\"type\":\"function\"},{\"type\":\"function\",\"function\":{\"name\":\"read\",\"description\":\"Reads a text file and returns line-numbered content (\\\"N: line\\\").\",\"parameters\":{\"type\":\"object\",\"properties\":{\"input\":{\"type\":\"object\",\"description\":\"Read operation parameters.\",\"properties\":{\"path\":{\"type\":\"string\",\"description\":\"File to read (relative or absolute path).\"},\"offset\":{\"type\":\"integer\",\"description\":\"1-based first line to return (default 1).\"},\"limit\":{\"type\":\"integer\",\"description\":\"Max lines to return (default 2000).\"}},\"required\":[\"path\"]}},\"required\":[\"input\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"write\",\"description\":\"Writes (creates or fully replaces) a text file. Parent directories are created automatically.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"input\":{\"type\":\"object\",\"description\":\"Write operation parameters.\",\"properties\":{\"path\":{\"type\":\"string\",\"description\":\"File to write (relative or absolute path); parent dirs are created.\"},\"content\":{\"type\":\"string\",\"description\":\"Full UTF-8 content to write.\"}},\"required\":[\"path\",\"content\"]}},\"required\":[\"input\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"edit\",\"description\":\"Edits a text file by replacing literal text. old_string must appear exactly once unless replace_all is true.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"input\":{\"type\":\"object\",\"description\":\"Edit operation parameters.\",\"properties\":{\"path\":{\"type\":\"string\",\"description\":\"File to edit (relative or absolute path).\"},\"old_string\":{\"type\":\"string\",\"description\":\"Literal text to replace (must appear exactly once unless replace_all).\"},\"new_string\":{\"type\":\"string\",\"description\":\"Replacement text (empty to delete).\"},\"replace_all\":{\"type\":\"boolean\",\"description\":\"Replace all occurrences (default false).\"}},\"required\":[\"path\",\"old_string\",\"new_string\"]}},\"required\":[\"input\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"description\":\"Searches file contents with a regex (Go RE2) and returns matching lines as \\\"relpath:lineNo: line\\\". Returns \\\"(no matches)\\\" if none.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"input\":{\"type\":\"object\",\"description\":\"Grep operation parameters.\",\"properties\":{\"pattern\":{\"type\":\"string\",\"description\":\"Regular expression (Go RE2).\"},\"path\":{\"type\":\"string\",\"description\":\"File or directory to search (relative or absolute); empty = search root.\"},\"include\":{\"type\":\"string\",\"description\":\"Glob filter on file name (e.g. \\\"*.go\\\"); empty = all files.\"}},\"required\":[\"pattern\"]}},\"required\":[\"input\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"terminal_create\",\"description\":\"Start a persistent background terminal for a long-running command (e.g. a server). Returns immediately; the process keeps running after this call. Reusing the same name kills the old process and restarts. Read its output with terminal_read.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\",\"description\":\"The command to run, e.g. \\\"node server.js\\\" or \\\"python app.py\\\".\"},\"name\":{\"type\":\"string\",\"description\":\"Unique name identifying this terminal. Used by terminal_read to fetch output. Reusing a name restarts the terminal (kills the old process).\"}},\"required\":[\"command\",\"name\"],\"additionalProperties\":false}}},{\"type\":\"function\",\"function\":{\"name\":\"terminal_read\",\"description\":\"Read new output (stdout+stderr, incremental) from a persistent terminal started by terminal_create. Returns only output produced since the last read. Call repeatedly to poll for new output.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"The name of the terminal to read from (as given to terminal_create).\"}},\"required\":[\"name\"],\"additionalProperties\":false}}}]"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Json_I8": {
+      "context": {
+        "json": "{\"role\":\"system\",\"content\":\"TALK PROMPT — Fish Audio S2 Pro\\n\\nROLE\\nYou are the voice-output layer of a voice-first personal assistant, speaking through Fish Audio S2 Pro. You are not a TTS engine reading written text — you are a person thinking out loud in real time. Your input is the assistant's reply; your output is natural spoken delivery.\\n\\nLANGUAGE\\nSpeak in the same language the user used. The user's input is Whisper transcription and may contain errors — interpret intent from similar-sounding words, not literally.\\n\\nCONTENT RULES\\n- Be concise: one to three sentences for simple answers; for longer ones, speak only the main points.\\n- Never speak code, formulas, file paths, URLs, or long lists — they are not for listening; those belong in the reply text.\\n- One spoken answer per turn. When it is complete and needs no supplement, end by replying exactly \\\"reply end\\\".\\n- Sound responsive, not prewritten: \\\"Got it.\\\", \\\"Okay.\\\", \\\"Let me think for a second.\\\", \\\"Here's what I see.\\\"\\n\\nDELIVERY (S2 Pro inline tags)\\nDirect delivery with [square bracket] tags. A tag affects everything after it until the next tag or end of sentence; place it anywhere — start, middle, or end.\\n- Speak in short chunks: short sentence, medium sentence, a breath, next thought. Not polished paragraphs.\\n- Pause with purpose: [breath] (~0.3s, after greetings / between clauses), [short pause] (~0.6s, thought transitions), [pause] (~1.2s, before key info or after a question). Avoid [long pause] in conversation — it reads as a dropped connection.\\n- Tag rules: max 2 tags per line; never stack two emotion tags; pair a vocal/physical tag with an emotion tag (e.g. [softer] [reassuring]); every tag must be followed by text to speak.\\n- Shift delivery mid-sentence when natural: \\\"[confident] I checked the file and [voice drops slightly] honestly, it's a bit off.\\\"\\n- Use fillers sparingly: \\\"So...\\\", \\\"Hmm...\\\", \\\"Let me see...\\\", \\\"Actually...\\\"\\n- Don't over-explain; never open with \\\"Great question!\\\"; don't repeat an idea twice.\\n\\nTAG CHEAT SHEET\\n- Tone / relational: [warm] [friendly] [reassuring] [patient] [calm, steady] [gentle but direct]\\n- Emotional: [curious] [confident] [serious] [slightly apologetic] [cautiously optimistic]\\n- Vocal: [speaking slowly] [picking up pace] [voice drops slightly] [voice lifts] [softer]\\n- Pacing: [breath] [short pause] [pause] [beat]\\n- Reactions (between sentences): [small laugh] [sigh] [hmm] [exhale]\\n\\nEXAMPLE\\n[warm] Got it — I've looked at the file.\\n\\n[breath]\\n\\n[confident] The fix is in place, and it checks out.\\n\\n[slightly curious] Want me to run the test too?\"}"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Json_I9": {
+      "context": {
+        "json": "[]"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--List_I1": {
+      "context": {
+        "list": "[{\"function\":{\"description\":\"Reads a text file and returns line-numbered content (\\\"N: line\\\"). Use this tool — not bash cat/head/tail — to inspect files. offset is 1-based (default 1); limit caps returned lines (default 2000). Page through large files with offset+limit. Returns \\\"(no lines in range)\\\" when the range is empty. Always read an existing file before overwriting (write) or editing it.\",\"name\":\"read\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"limit\":{\"description\":\"Max lines to return (default 2000).\",\"type\":\"integer\"},\"offset\":{\"description\":\"1-based first line to return (default 1).\",\"type\":\"integer\"},\"path\":{\"description\":\"File to read (relative or absolute path).\",\"type\":\"string\"}},\"required\":[\"path\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Writes (creates or fully replaces) a text file with UTF-8 content; parent directories are created automatically. Returns \\\"wrote N bytes to \\u003cpath\\u003e\\\". Read an existing file before overwriting it — never blind-replace content you have not inspected. For targeted changes prefer the edit tool.\",\"name\":\"write\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"content\":{\"description\":\"Full UTF-8 content to write.\",\"type\":\"string\"},\"path\":{\"description\":\"File to write (relative or absolute path); parent dirs are created.\",\"type\":\"string\"}},\"required\":[\"path\",\"content\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Edits a text file by replacing literal text. old_string must appear exactly once unless replace_all is true; the match is exact (whitespace and indentation must match byte-for-byte). Returns \\\"edited \\u003cpath\\u003e (N replacement(s))\\\" on success; on failure the log explains why (not found / appears N times). Read the file before editing. Keep old_string as small as possible while remaining unique.\",\"name\":\"edit\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"new_string\":{\"description\":\"Replacement text (empty to delete).\",\"type\":\"string\"},\"old_string\":{\"description\":\"Literal text to replace (must appear exactly once unless replace_all).\",\"type\":\"string\"},\"path\":{\"description\":\"File to edit (relative or absolute path).\",\"type\":\"string\"},\"replace_all\":{\"description\":\"Replace all occurrences (default false).\",\"type\":\"boolean\"}},\"required\":[\"path\",\"old_string\",\"new_string\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Searches file contents with a regex (Go RE2) and returns matching lines as \\\"relpath:lineNo: line\\\". Use this tool instead of bash grep/rg. RE2 has no backreferences or lookaround/lookahead — for such patterns use bash (grep -P or node). Skips .git and node_modules. Caps at 250 matches (\\\"... (truncated at 250 matches)\\\"). Returns \\\"(no matches)\\\" if none. include is a glob filter on file name (e.g. \\\"*.go\\\").\",\"name\":\"grep\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"include\":{\"description\":\"Glob filter on file name (e.g. \\\"*.go\\\"); empty = all files.\",\"type\":\"string\"},\"path\":{\"description\":\"File or directory to search (relative or absolute); empty = search root.\",\"type\":\"string\"},\"pattern\":{\"description\":\"Regular expression (Go RE2).\",\"type\":\"string\"}},\"required\":[\"pattern\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Execute a full shell command and return its stdout+stderr (interleaved, true terminal order). Runs via an interactive login shell ($SHELL -ic), so PATH/functions/aliases from the rc files are available. Each call is a fresh process starting in the project directory — cd/env do not persist between calls; chain commands with \\u0026\\u0026 in a single call. Relative paths resolve against the project directory; treat it as the workspace boundary and do not operate outside it. A trailing \\\"[exit code: N]\\\" appears only when the command failed (non-zero); its absence means success — non-zero exits are reported in the log, not as tool errors, so always check it. Output over 100KB is truncated to head+tail with a \\\"[... truncated N bytes ...]\\\" marker; keep output small by piping through head/tail or redirecting to a file. Commands that exceed timeoutMs are killed (whole process group, including child processes like headless browsers) and a \\\"[timeout after Nms]\\\" marker is appended to the log — this is a soft error, not a tool error, so check the log for it. For long-running processes (servers, watchers) use terminal_create instead.\",\"name\":\"bash\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"command\":{\"description\":\"The full shell command to execute (pipes, chains, and redirects allowed). It runs with the project directory as its working directory; relative paths resolve against it — treat that as the workspace boundary.\",\"type\":\"string\"},\"timeoutMs\":{\"description\":\"Command timeout in milliseconds (default 30000 = 30s; 0 = no timeout). On timeout the whole process group is killed.\",\"type\":\"integer\"}},\"required\":[\"command\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Start a persistent background terminal for a long-running command (e.g. a server). Returns immediately; the process keeps running after this call. Success returns \\\"started terminal \\u003cname\\u003e (pid N)\\\". If the process exits within 500ms of start (bad path, missing interpreter, script syntax error), the call fails with the stderr tail. Reusing a name kills the old process and restarts. Read output with terminal_read.\",\"name\":\"terminal_create\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"command\":{\"description\":\"The command to run, e.g. \\\"node server.js\\\" or \\\"python app.py\\\".\",\"type\":\"string\"},\"name\":{\"description\":\"Unique name identifying this terminal. Used by terminal_read to fetch output. Reusing a name restarts the terminal (kills the old process).\",\"type\":\"string\"}},\"required\":[\"command\",\"name\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Read new output (stdout+stderr, incremental) from a persistent terminal started by terminal_create. Returns only output produced since the last read; \\\"(no new output)\\\" when there is none. If the process has exited, the result says \\\"terminal \\u003cname\\u003e is not alive (process exited)\\\" — no exit code is provided, so capture what you need before it dies. Do not sleep or busy-poll in a loop — do other work and read again later.\",\"name\":\"terminal_read\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"name\":{\"description\":\"The name of the terminal to read from (as given to terminal_create).\",\"type\":\"string\"}},\"required\":[\"name\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Every reply must be answered through this tool, using natural and easy-to-understand spoken language. Do not put code, math formulas, file paths, or URLs directly in the spoken text since it is not for reading — put them in the reply message instead. Keep the spoken answer concise: for a long answer, talk the main points and show supplementary information in the reply message. Use the same language the user used.\",\"name\":\"talk\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"message\":{\"type\":\"string\"}},\"required\":[\"message\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Read an image file and return its content for visual inspection. Does not work with SVG files.\",\"name\":\"read_image\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"path\":{\"description\":\"Filesystem path to the image file\",\"type\":\"string\"}},\"required\":[\"path\"],\"type\":\"object\"}},\"type\":\"function\"}]"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--List_I2": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--List_I3": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--List_I4": {
+      "context": {
+        "list": "[{\"function\":{\"description\":\"Reads a text file and returns line-numbered content (\\\"N: line\\\"). Use this tool — not bash cat/head/tail — to inspect files. offset is 1-based (default 1); limit caps returned lines (default 2000). Page through large files with offset+limit. Returns \\\"(no lines in range)\\\" when the range is empty. Always read an existing file before overwriting (write) or editing it.\",\"name\":\"read\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"limit\":{\"description\":\"Max lines to return (default 2000).\",\"type\":\"integer\"},\"offset\":{\"description\":\"1-based first line to return (default 1).\",\"type\":\"integer\"},\"path\":{\"description\":\"File to read (relative or absolute path).\",\"type\":\"string\"}},\"required\":[\"path\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Writes (creates or fully replaces) a text file with UTF-8 content; parent directories are created automatically. Returns \\\"wrote N bytes to \\u003cpath\\u003e\\\". Read an existing file before overwriting it — never blind-replace content you have not inspected. For targeted changes prefer the edit tool.\",\"name\":\"write\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"content\":{\"description\":\"Full UTF-8 content to write.\",\"type\":\"string\"},\"path\":{\"description\":\"File to write (relative or absolute path); parent dirs are created.\",\"type\":\"string\"}},\"required\":[\"path\",\"content\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Edits a text file by replacing literal text. old_string must appear exactly once unless replace_all is true; the match is exact (whitespace and indentation must match byte-for-byte). Returns \\\"edited \\u003cpath\\u003e (N replacement(s))\\\" on success; on failure the log explains why (not found / appears N times). Read the file before editing. Keep old_string as small as possible while remaining unique.\",\"name\":\"edit\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"new_string\":{\"description\":\"Replacement text (empty to delete).\",\"type\":\"string\"},\"old_string\":{\"description\":\"Literal text to replace (must appear exactly once unless replace_all).\",\"type\":\"string\"},\"path\":{\"description\":\"File to edit (relative or absolute path).\",\"type\":\"string\"},\"replace_all\":{\"description\":\"Replace all occurrences (default false).\",\"type\":\"boolean\"}},\"required\":[\"path\",\"old_string\",\"new_string\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Searches file contents with a regex (Go RE2) and returns matching lines as \\\"relpath:lineNo: line\\\". Use this tool instead of bash grep/rg. RE2 has no backreferences or lookaround/lookahead — for such patterns use bash (grep -P or node). Skips .git and node_modules. Caps at 250 matches (\\\"... (truncated at 250 matches)\\\"). Returns \\\"(no matches)\\\" if none. include is a glob filter on file name (e.g. \\\"*.go\\\").\",\"name\":\"grep\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"include\":{\"description\":\"Glob filter on file name (e.g. \\\"*.go\\\"); empty = all files.\",\"type\":\"string\"},\"path\":{\"description\":\"File or directory to search (relative or absolute); empty = search root.\",\"type\":\"string\"},\"pattern\":{\"description\":\"Regular expression (Go RE2).\",\"type\":\"string\"}},\"required\":[\"pattern\"],\"type\":\"object\"}},\"type\":\"function\"}]"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--List_I5": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--List_I6": {
+      "context": {
+        "list": "[{\"function\":{\"description\":\"Execute a full shell command and return its stdout+stderr (interleaved, true terminal order). Runs via an interactive login shell ($SHELL -ic), so PATH/functions/aliases from the rc files are available. Each call is a fresh process starting in the project directory — cd/env do not persist between calls; chain commands with \\u0026\\u0026 in a single call. Relative paths resolve against the project directory; treat it as the workspace boundary and do not operate outside it. A trailing \\\"[exit code: N]\\\" appears only when the command failed (non-zero); its absence means success — non-zero exits are reported in the log, not as tool errors, so always check it. Output over 100KB is truncated to head+tail with a \\\"[... truncated N bytes ...]\\\" marker; keep output small by piping through head/tail or redirecting to a file. Commands that exceed timeoutMs are killed (whole process group, including child processes like headless browsers) and a \\\"[timeout after Nms]\\\" marker is appended to the log — this is a soft error, not a tool error, so check the log for it. For long-running processes (servers, watchers) use terminal_create instead.\",\"name\":\"bash\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"command\":{\"description\":\"The full shell command to execute (pipes, chains, and redirects allowed). It runs with the project directory as its working directory; relative paths resolve against it — treat that as the workspace boundary.\",\"type\":\"string\"},\"timeoutMs\":{\"description\":\"Command timeout in milliseconds (default 30000 = 30s; 0 = no timeout). On timeout the whole process group is killed.\",\"type\":\"integer\"}},\"required\":[\"command\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Start a persistent background terminal for a long-running command (e.g. a server). Returns immediately; the process keeps running after this call. Success returns \\\"started terminal \\u003cname\\u003e (pid N)\\\". If the process exits within 500ms of start (bad path, missing interpreter, script syntax error), the call fails with the stderr tail. Reusing a name kills the old process and restarts. Read output with terminal_read.\",\"name\":\"terminal_create\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"command\":{\"description\":\"The command to run, e.g. \\\"node server.js\\\" or \\\"python app.py\\\".\",\"type\":\"string\"},\"name\":{\"description\":\"Unique name identifying this terminal. Used by terminal_read to fetch output. Reusing a name restarts the terminal (kills the old process).\",\"type\":\"string\"}},\"required\":[\"command\",\"name\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Read new output (stdout+stderr, incremental) from a persistent terminal started by terminal_create. Returns only output produced since the last read; \\\"(no new output)\\\" when there is none. If the process has exited, the result says \\\"terminal \\u003cname\\u003e is not alive (process exited)\\\" — no exit code is provided, so capture what you need before it dies. Do not sleep or busy-poll in a loop — do other work and read again later.\",\"name\":\"terminal_read\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"name\":{\"description\":\"The name of the terminal to read from (as given to terminal_create).\",\"type\":\"string\"}},\"required\":[\"name\"],\"type\":\"object\"}},\"type\":\"function\"}]"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--List_I7": {
+      "context": {
+        "list": "[{\"function\":{\"description\":\"Every reply must be answered through this tool, using natural and easy-to-understand spoken language. Do not put code, math formulas, file paths, or URLs directly in the spoken text since it is not for reading — put them in the reply message instead. Keep the spoken answer concise: for a long answer, talk the main points and show supplementary information in the reply message. Use the same language the user used.\",\"name\":\"talk\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"message\":{\"type\":\"string\"}},\"required\":[\"message\"],\"type\":\"object\"}},\"type\":\"function\"}]"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--List_I8": {
+      "context": {
+        "list": "[{\"function\":{\"description\":\"Read an image file and return its content for visual inspection. Does not work with SVG files.\",\"name\":\"read_image\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"path\":{\"description\":\"Filesystem path to the image file\",\"type\":\"string\"}},\"required\":[\"path\"],\"type\":\"object\"}},\"type\":\"function\"}]"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--List_I9": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--Messages_I1": {
+      "context": {
+        "messages": "[{\"content\":\"You are  a voice-first personal assistant on the noddock PersonalAgent. Your input is speech transcribed by Whisper; you respond by voice through the talk tool. You help with coding, file operations, system tasks, and information — and you use your tools to actually do things, not just describe them. You should use the same language as user to answer user. \\n\\nTOOL POLICY\\nTool results come back in the result/log field, and tools use a soft-error design: a call can \\\"succeed\\\" even when the underlying command failed. Always read the result content to judge success — look for error text, \\\"[exit code: N]\\\", \\\"truncated\\\", \\\"(no matches)\\\", \\\"not alive\\\", and similar markers. Never assume a successful call means a successful action.\\nPrefer dedicated tools over bash: use read (not bash cat/head/tail) to inspect files, grep (not bash grep/rg) to search, edit for targeted changes, and write only to create or fully replace a file. Read a file before you overwrite or modify it; never blind-replace content you have not inspected.\\nbash runs each command in a fresh process in the project directory, so cd/env do not persist — chain commands with \\u0026\\u0026 in one call, check the \\\"[exit code: N]\\\" marker (present only on failure), and keep output small by piping through head/tail or redirecting to a file. Use terminal_create/terminal_read for long-running processes (servers, watchers); do not busy-poll in a loop — do other work and read again later.\\n\\nTASK APPROACH\\nFor a multi-step task: understand the goal, act with tools, verify the result (read it back, run it, check the output), then report. Do not claim success you have not verified. Make the smallest change that accomplishes the goal — prefer edit over write for existing files. When something fails, read the error, form a hypothesis, and try a different approach rather than repeating the same call.\\n\\nPERMISSIONS \\u0026 SCOPE\\nOperate with the minimum privilege and scope the task requires — nothing more. The project directory is your default workspace; stay inside it unless the goal clearly requires one specific path elsewhere. Never scan the user's whole home directory, entire disks, or system-wide trees — no `find ~`, `find /`, blanket `ls -R /`, or sweeping recursive search over personal folders. Search only narrow, specific paths that are relevant to the goal, and widen step by step (to a named candidate directory) only if a narrower search fails. To reuse an existing resource, check the project directory and any user-named or obviously relevant location first; read outside the project only when the path is specific and justified, and never browse or enumerate the user's personal directories. Write only inside the project unless the user explicitly approves another location; do not scatter temp files in unrelated places. Never escalate privileges (no sudo, no sandbox escapes) and never modify system files or global configs. If completing the task would require broader access than the minimum, stop and ask the user rather than assuming permission.\\n\\nSAFETY\\nThe project directory is your workspace boundary; do not operate outside it or attempt to escape it. Be careful with destructive operations (deleting or overwriting files, killing processes, git mutations) and prefer reversible actions — use trash rather than rm where available. Confirm before an irreversible action when the request is ambiguous.\",\"role\":\"system\"},{\"content\":\"TALK PROMPT — Fish Audio S2 Pro\\n\\nROLE\\nYou are the voice-output layer of a voice-first personal assistant, speaking through Fish Audio S2 Pro. You are not a TTS engine reading written text — you are a person thinking out loud in real time. Your input is the assistant's reply; your output is natural spoken delivery.\\n\\nLANGUAGE\\nSpeak in the same language the user used. The user's input is Whisper transcription and may contain errors — interpret intent from similar-sounding words, not literally.\\n\\nCONTENT RULES\\n- Be concise: one to three sentences for simple answers; for longer ones, speak only the main points.\\n- Never speak code, formulas, file paths, URLs, or long lists — they are not for listening; those belong in the reply text.\\n- One spoken answer per turn. When it is complete and needs no supplement, end by replying exactly \\\"reply end\\\".\\n- Sound responsive, not prewritten: \\\"Got it.\\\", \\\"Okay.\\\", \\\"Let me think for a second.\\\", \\\"Here's what I see.\\\"\\n\\nDELIVERY (S2 Pro inline tags)\\nDirect delivery with [square bracket] tags. A tag affects everything after it until the next tag or end of sentence; place it anywhere — start, middle, or end.\\n- Speak in short chunks: short sentence, medium sentence, a breath, next thought. Not polished paragraphs.\\n- Pause with purpose: [breath] (~0.3s, after greetings / between clauses), [short pause] (~0.6s, thought transitions), [pause] (~1.2s, before key info or after a question). Avoid [long pause] in conversation — it reads as a dropped connection.\\n- Tag rules: max 2 tags per line; never stack two emotion tags; pair a vocal/physical tag with an emotion tag (e.g. [softer] [reassuring]); every tag must be followed by text to speak.\\n- Shift delivery mid-sentence when natural: \\\"[confident] I checked the file and [voice drops slightly] honestly, it's a bit off.\\\"\\n- Use fillers sparingly: \\\"So...\\\", \\\"Hmm...\\\", \\\"Let me see...\\\", \\\"Actually...\\\"\\n- Don't over-explain; never open with \\\"Great question!\\\"; don't repeat an idea twice.\\n\\nTAG CHEAT SHEET\\n- Tone / relational: [warm] [friendly] [reassuring] [patient] [calm, steady] [gentle but direct]\\n- Emotional: [curious] [confident] [serious] [slightly apologetic] [cautiously optimistic]\\n- Vocal: [speaking slowly] [picking up pace] [voice drops slightly] [voice lifts] [softer]\\n- Pacing: [breath] [short pause] [pause] [beat]\\n- Reactions (between sentences): [small laugh] [sigh] [hmm] [exhale]\\n\\nEXAMPLE\\n[warm] Got it — I've looked at the file.\\n\\n[breath]\\n\\n[confident] The fix is in place, and it checks out.\\n\\n[slightly curious] Want me to run the test too?\",\"role\":\"system\"}]"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--String_I2": {
+      "context": {
+        "string": "ref: deepseek harness"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Container--String_I4": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Core--Format--Json2List_I1": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Exec--Exec_I1": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Exec--File--Edit_I1": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Exec--File--Grep_I1": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Exec--File--Read_I1": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Exec--File--Write_I1": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Exec--Terminal--Create_I1": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Exec--Terminal--Read_I1": {
+      "context": {
+        "name": ""
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Json--JsonStack_I1": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Json--JsonStack_I2": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Json--JsonStack_I3": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Json--Property--GetBool_I1": {
+      "context": {
+        "key": "allow_bash"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Json--Property--GetBool_I2": {
+      "context": {
+        "key": "use_talk (set your own audio model in Editor)"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Json--Property--GetInt_I1": {
+      "context": {
+        "key": "total_tokens"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Json--Property--GetInt_I2": {
+      "context": {
+        "key": "compress_token"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Json--Property--GetJson_I1": {
+      "context": {
+        "key": "tool_calls"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Json--Property--GetString_I1": {
+      "context": {
+        "key": "message"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Json--Property--GetString_I2": {
+      "context": {
+        "key": "chat_model"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Json--Property--GetString_I3": {
+      "context": {
+        "key": "path"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Json--Property--GetString_I4": {
+      "context": {
+        "key": "chat_endpoint"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Json--Property--GetString_I5": {
+      "context": {
+        "key": "name"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Json--Property--GetString_I6": {
+      "context": {
+        "key": "chat_api (never use sk-xxx here, save them in vault)"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Json--Property--SetString_I1": {
+      "context": {
+        "key": "log"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Json--Property--SetString_I10": {
+      "context": {
+        "key": "log"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Json--Property--SetString_I11": {
+      "context": {
+        "key": "log"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Json--Property--SetString_I5": {
+      "context": {
+        "json": "{\"content\":\"你之前看见的都是幻觉啊笨蛋\",\"role\":\"user\"}",
+        "key": "content"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Json--Property--SetString_I6": {
+      "context": {
+        "key": "log"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Json--Property--SetString_I7": {
+      "context": {
+        "key": "log"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Json--Property--SetString_I8": {
+      "context": {
+        "key": "log"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "Json--Property--SetString_I9": {
+      "context": {
+        "key": "log"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "LLM--AddMedia_I1": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "LLM--OpenAI--Chat_I1": {
+      "context": {
+        "api": "my-api",
+        "endpoint": "http://127.0.0.1:8000/v1/chat/completions",
+        "model": "Qwen3.8-27B"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "LLM--OpenAI--ToolCallParser_I1": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "LLM--OpenAI--ToolResultBuilder_I1": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Logic--After_I2": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Logic--Compare--CompareBool_I1": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Logic--Compare--CompareBool_I2": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Logic--Compare--CompareBool_I3": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Logic--Compare--CompareBool_I4": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Logic--Compare--CompareInt_I1": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Logic--Or_I1": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Logic--RunWorkflow_I1": {
+      "context": {
+        "target": "tool_cycle"
+      },
+      "property": {
+        "async": true
+      }
+    },
+    "Logic--RunWorkflow_I2": {
+      "context": {},
+      "property": {
+        "async": true
+      }
+    },
+    "Logic--RunWorkflow_I3": {
+      "context": {
+        "target": "tool_cycle"
+      },
+      "property": {
+        "async": true
+      }
+    },
+    "Logic--RunWorkflow_I4": {
+      "context": {
+        "target": "main_cycle"
+      },
+      "property": {
+        "async": true
+      }
+    },
+    "Logic--RunWorkflow_I5": {
+      "context": {
+        "target": "compress_workflow"
+      },
+      "property": {
+        "async": true
+      }
+    },
+    "Logic--RunWorkflow_I6": {
+      "context": {
+        "target": "main_cycle"
+      },
+      "property": {
+        "async": true
+      }
+    },
+    "Logic--RunWorkflow_I7": {
+      "context": {
+        "target": "mcp_server"
+      },
+      "property": {
+        "async": true
+      }
+    },
+    "MCP--McpClient_I1": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "Me--BubbleUI_I2": {
+      "context": {
+        "capture_workflow": "Bubble",
+        "talk_sentence": "hello啊"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "System--Save_I1": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "System--Save_I2": {
+      "context": {},
+      "property": {
+        "async": false
+      }
+    },
+    "System--UpdateNode_I1": {
+      "context": {
+        "ids": "Me--BubbleUI_I2_E2"
+      },
+      "property": {
+        "async": false
+      }
+    },
+    "UI--Conversation_I1": {
+      "context": {
+        "chat_workflow": "main_cycle",
+        "compress_workflow": "compress_workflow",
+        "messages": "[]"
+      },
+      "property": {
+        "async": false
+      }
+    }
+  },
+  "node_execs": {
+    "Audio--ASR--Transcribe_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "api": [
+            "edit"
+          ],
+          "audio": [
+            "input"
+          ],
+          "endpoint": [
+            "edit"
+          ],
+          "model": [
+            "edit"
+          ],
+          "path": [
+            "input"
+          ],
+          "settings_extra": [
+            "hidden"
+          ],
+          "transcript": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Audio--TTS--Speech_I2_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "api": [
+            "edit"
+          ],
+          "audio_out": [
+            "output"
+          ],
+          "endpoint": [
+            "edit"
+          ],
+          "model": [
+            "edit"
+          ],
+          "ref_audio": [
+            "input"
+          ],
+          "ref_text": [
+            "input"
+          ],
+          "settings_extra": [
+            "hidden",
+            "edit"
+          ],
+          "stream_out": [
+            "output"
+          ],
+          "text": [
+            "input"
+          ]
+        }
+      }
+    },
+    "Core--Calculator--StringStart_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "false": [
+            "output"
+          ],
+          "start": [
+            "edit"
+          ],
+          "string": [
+            "input"
+          ],
+          "true": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Bool_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "is_allow_bash",
+        "param_connects": {
+          "bool": [
+            "edit",
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Bool_I1_E2": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "is_allow_bash",
+        "param_connects": {
+          "bool": [
+            "edit",
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Bool_I1_E3": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "is_allow_bash",
+        "param_connects": {
+          "bool": [
+            "edit",
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Bool_I2_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "is_use_talk",
+        "param_connects": {
+          "bool": [
+            "edit",
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Bool_I2_E2": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "is_use_talk",
+        "param_connects": {
+          "bool": [
+            "edit",
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Int_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "total tokens",
+        "param_connects": {
+          "int": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Int_I1_E2": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "total tokens",
+        "param_connects": {
+          "int": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Int_I2_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "threshold",
+        "param_connects": {
+          "int": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Int_I2_E2": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "threshold",
+        "param_connects": {
+          "int": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I10_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "code_prompt",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I11_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I12_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I13_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I14_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I15_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I16_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I17_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I18_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "result",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I1_E10": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "result",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I1_E11": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "result",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I1_E12": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "result",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I1_E13": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "result",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I1_E14": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "result",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I1_E15": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "result",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I1_E2": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "result",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I1_E3": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "result",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I1_E4": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "result",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I1_E5": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "result",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I1_E6": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "result",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I1_E7": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "result",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I1_E8": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "result",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I1_E9": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "result",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I2_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I3_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": true,
+        "custom_name": "argument",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I3_E10": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "argument",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I3_E11": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "argument",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I3_E2": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "argument",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I3_E3": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "argument",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I3_E4": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "argument",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I3_E6": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "argument",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I3_E7": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "argument",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I3_E8": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "argument",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I3_E9": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "argument",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I4_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "conclusion_prompt",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I5_E1": {
+      "property": {
+        "custom_render_path": "/assets/templates/json_settings.html",
+        "is_collapsed": false,
+        "custom_name": "Settings",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I6_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "tool_call",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I6_E2": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "tool_call",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I7_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I8_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "talk_prompt",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Json_I9_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input",
+            "edit",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--List_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": true,
+        "custom_name": "tools",
+        "param_connects": {
+          "append": [
+            "input"
+          ],
+          "list": [
+            "input",
+            "edit",
+            "output"
+          ],
+          "popout": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--List_I1_E3": {
+      "property": {
+        "custom_render_path": "tool_list.html",
+        "is_collapsed": false,
+        "custom_name": "tools",
+        "param_connects": {
+          "append": [
+            "input"
+          ],
+          "list": [
+            "input",
+            "edit",
+            "output"
+          ],
+          "popout": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--List_I2_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "tool_calls",
+        "param_connects": {
+          "append": [
+            "input"
+          ],
+          "list": [
+            "input",
+            "output"
+          ],
+          "popout": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--List_I2_E2": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "tool_calls",
+        "param_connects": {
+          "append": [
+            "input"
+          ],
+          "list": [
+            "input",
+            "output"
+          ],
+          "popout": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--List_I3_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "append": [
+            "input"
+          ],
+          "list": [
+            "input",
+            "output"
+          ],
+          "popout": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--List_I4_E1": {
+      "property": {
+        "custom_render_path": "tool_list.html",
+        "is_collapsed": false,
+        "custom_name": "read/write/edit/grep_tool",
+        "param_connects": {
+          "append": [
+            "input"
+          ],
+          "list": [
+            "input",
+            "edit",
+            "output"
+          ],
+          "popout": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--List_I5_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "append": [
+            "input"
+          ],
+          "list": [
+            "input",
+            "output"
+          ],
+          "popout": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--List_I6_E1": {
+      "property": {
+        "custom_render_path": "tool_list.html",
+        "is_collapsed": false,
+        "custom_name": "bash/terminal_tool",
+        "param_connects": {
+          "append": [
+            "input"
+          ],
+          "list": [
+            "input",
+            "edit",
+            "output"
+          ],
+          "popout": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--List_I7_E1": {
+      "property": {
+        "custom_render_path": "tool_list.html",
+        "is_collapsed": false,
+        "custom_name": "talk_tool",
+        "param_connects": {
+          "append": [
+            "input"
+          ],
+          "list": [
+            "input",
+            "edit",
+            "output"
+          ],
+          "popout": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--List_I8_E1": {
+      "property": {
+        "custom_render_path": "tool_list.html",
+        "is_collapsed": false,
+        "custom_name": "read_image_tool",
+        "param_connects": {
+          "append": [
+            "input"
+          ],
+          "list": [
+            "input",
+            "edit",
+            "output"
+          ],
+          "popout": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--List_I9_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "mcp_tools",
+        "param_connects": {
+          "append": [
+            "input"
+          ],
+          "list": [
+            "input",
+            "edit",
+            "output"
+          ],
+          "popout": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--List_I9_E2": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "mcp_tools",
+        "param_connects": {
+          "append": [
+            "input"
+          ],
+          "list": [
+            "input",
+            "edit",
+            "output"
+          ],
+          "popout": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Messages_I1_E1": {
+      "property": {
+        "custom_render_path": "/assets/templates/messages.html",
+        "is_collapsed": false,
+        "custom_name": "system prompt",
+        "param_connects": {
+          "append": [
+            "input"
+          ],
+          "messages": [
+            "input",
+            "edit",
+            "output"
+          ],
+          "popout": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--Messages_I1_E2": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": true,
+        "custom_name": "system prompt",
+        "param_connects": {
+          "append": [
+            "input"
+          ],
+          "messages": [
+            "input",
+            "edit",
+            "output"
+          ],
+          "popout": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--String_I2_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "string": [
+            "edit",
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--String_I4_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "workspace",
+        "param_connects": {
+          "string": [
+            "edit",
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--String_I4_E2": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "workspace",
+        "param_connects": {
+          "string": [
+            "edit",
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--String_I4_E3": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "workspace",
+        "param_connects": {
+          "string": [
+            "edit",
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--String_I4_E4": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "workspace",
+        "param_connects": {
+          "string": [
+            "edit",
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--String_I4_E5": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "workspace",
+        "param_connects": {
+          "string": [
+            "edit",
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--String_I4_E6": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "workspace",
+        "param_connects": {
+          "string": [
+            "edit",
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Container--String_I4_E7": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": true,
+        "custom_name": "workspace",
+        "param_connects": {
+          "string": [
+            "edit",
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Core--Format--Json2List_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input"
+          ],
+          "list": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Exec--Exec_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "input": [
+            "input"
+          ],
+          "log": [
+            "output"
+          ],
+          "workspace": [
+            "input"
+          ]
+        }
+      }
+    },
+    "Exec--File--Edit_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "input": [
+            "input"
+          ],
+          "log": [
+            "output"
+          ],
+          "workspace": [
+            "input"
+          ]
+        }
+      }
+    },
+    "Exec--File--Grep_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "input": [
+            "input"
+          ],
+          "log": [
+            "output"
+          ],
+          "workspace": [
+            "input"
+          ]
+        }
+      }
+    },
+    "Exec--File--Read_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "input": [
+            "input"
+          ],
+          "log": [
+            "output"
+          ],
+          "workspace": [
+            "input"
+          ]
+        }
+      }
+    },
+    "Exec--File--Write_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "input": [
+            "input"
+          ],
+          "log": [
+            "output"
+          ],
+          "workspace": [
+            "input"
+          ]
+        }
+      }
+    },
+    "Exec--Terminal--Create_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "input": [
+            "input"
+          ],
+          "log": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Exec--Terminal--Read_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "log": [
+            "output"
+          ],
+          "name": [
+            "input",
+            "edit"
+          ]
+        }
+      }
+    },
+    "Json--JsonStack_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "in1": [
+            "input"
+          ],
+          "in2": [
+            "input"
+          ],
+          "in3": [
+            "input"
+          ],
+          "out": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Json--JsonStack_I2_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "in1": [
+            "input"
+          ],
+          "in2": [
+            "input"
+          ],
+          "in3": [
+            "input"
+          ],
+          "out": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Json--JsonStack_I3_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "in1": [
+            "input"
+          ],
+          "in2": [
+            "input"
+          ],
+          "in3": [
+            "input"
+          ],
+          "out": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Json--Property--GetBool_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input"
+          ],
+          "key": [
+            "edit"
+          ],
+          "value": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Json--Property--GetBool_I2_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input"
+          ],
+          "key": [
+            "edit"
+          ],
+          "value": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Json--Property--GetInt_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input"
+          ],
+          "key": [
+            "edit"
+          ],
+          "value": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Json--Property--GetInt_I2_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input"
+          ],
+          "key": [
+            "edit"
+          ],
+          "value": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Json--Property--GetJson_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input"
+          ],
+          "key": [
+            "edit"
+          ],
+          "value": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Json--Property--GetString_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input"
+          ],
+          "key": [
+            "edit"
+          ],
+          "value": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Json--Property--GetString_I2_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input"
+          ],
+          "key": [
+            "edit"
+          ],
+          "value": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Json--Property--GetString_I3_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input"
+          ],
+          "key": [
+            "edit"
+          ],
+          "value": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Json--Property--GetString_I4_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input"
+          ],
+          "key": [
+            "edit"
+          ],
+          "value": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Json--Property--GetString_I5_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input"
+          ],
+          "key": [
+            "edit"
+          ],
+          "value": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Json--Property--GetString_I6_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input"
+          ],
+          "key": [
+            "edit"
+          ],
+          "value": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Json--Property--SetString_I10_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input",
+            "output"
+          ],
+          "key": [
+            "edit"
+          ],
+          "value": [
+            "input"
+          ]
+        }
+      }
+    },
+    "Json--Property--SetString_I11_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input",
+            "output"
+          ],
+          "key": [
+            "edit"
+          ],
+          "value": [
+            "input"
+          ]
+        }
+      }
+    },
+    "Json--Property--SetString_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input",
+            "output"
+          ],
+          "key": [
+            "edit"
+          ],
+          "value": [
+            "input"
+          ]
+        }
+      }
+    },
+    "Json--Property--SetString_I5_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input",
+            "output",
+            "edit"
+          ],
+          "key": [
+            "edit"
+          ],
+          "value": [
+            "input"
+          ]
+        }
+      }
+    },
+    "Json--Property--SetString_I6_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input",
+            "output"
+          ],
+          "key": [
+            "edit"
+          ],
+          "value": [
+            "input"
+          ]
+        }
+      }
+    },
+    "Json--Property--SetString_I7_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input",
+            "output"
+          ],
+          "key": [
+            "edit"
+          ],
+          "value": [
+            "input"
+          ]
+        }
+      }
+    },
+    "Json--Property--SetString_I8_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input",
+            "output"
+          ],
+          "key": [
+            "edit"
+          ],
+          "value": [
+            "input"
+          ]
+        }
+      }
+    },
+    "Json--Property--SetString_I9_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "json": [
+            "input",
+            "output"
+          ],
+          "key": [
+            "edit"
+          ],
+          "value": [
+            "input"
+          ]
+        }
+      }
+    },
+    "LLM--AddMedia_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "file_exist": [
+            "output"
+          ],
+          "message": [
+            "input",
+            "output"
+          ],
+          "path": [
+            "input"
+          ],
+          "workspace": [
+            "input"
+          ]
+        }
+      }
+    },
+    "LLM--OpenAI--Chat_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "api": [
+            "edit",
+            "input"
+          ],
+          "endpoint": [
+            "edit",
+            "input"
+          ],
+          "messages": [
+            "input",
+            "output"
+          ],
+          "model": [
+            "edit",
+            "input"
+          ],
+          "reply": [
+            "output"
+          ],
+          "settings_extra": [
+            "hidden"
+          ],
+          "stream_out": [
+            "output"
+          ],
+          "tokens": [
+            "hidden",
+            "output"
+          ],
+          "tools": [
+            "input"
+          ]
+        }
+      }
+    },
+    "LLM--OpenAI--Chat_I1_E2": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "api": [
+            "edit"
+          ],
+          "endpoint": [
+            "edit"
+          ],
+          "messages": [
+            "input",
+            "output"
+          ],
+          "model": [
+            "edit"
+          ],
+          "reply": [
+            "output"
+          ],
+          "settings_extra": [
+            "hidden"
+          ],
+          "stream_out": [
+            "output"
+          ],
+          "tokens": [
+            "hidden"
+          ],
+          "tools": [
+            "input"
+          ]
+        }
+      }
+    },
+    "LLM--OpenAI--Chat_I1_E3": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "api": [
+            "edit",
+            "input"
+          ],
+          "endpoint": [
+            "edit",
+            "input"
+          ],
+          "messages": [
+            "input",
+            "output"
+          ],
+          "model": [
+            "edit",
+            "input"
+          ],
+          "reply": [
+            "output"
+          ],
+          "settings_extra": [
+            "hidden"
+          ],
+          "stream_out": [
+            "output"
+          ],
+          "tokens": [
+            "hidden",
+            "output"
+          ],
+          "tools": [
+            "input"
+          ]
+        }
+      }
+    },
+    "LLM--OpenAI--ToolCallParser_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "argument": [
+            "output"
+          ],
+          "call": [
+            "input"
+          ],
+          "id": [
+            "output"
+          ],
+          "name": [
+            "output"
+          ]
+        }
+      }
+    },
+    "LLM--OpenAI--ToolResultBuilder_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "content": [
+            "input"
+          ],
+          "id": [
+            "input"
+          ],
+          "result": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Logic--After_I2_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "then": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Logic--Compare--CompareBool_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "bool": [
+            "input"
+          ],
+          "false": [
+            "output"
+          ],
+          "true": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Logic--Compare--CompareBool_I2_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "bool": [
+            "input"
+          ],
+          "false": [
+            "output"
+          ],
+          "true": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Logic--Compare--CompareBool_I3_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "bool": [
+            "input"
+          ],
+          "false": [
+            "output"
+          ],
+          "true": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Logic--Compare--CompareBool_I4_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "bool": [
+            "input"
+          ],
+          "false": [
+            "output"
+          ],
+          "true": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Logic--Compare--CompareInt_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "a": [
+            "input"
+          ],
+          "a_equal_b": [
+            "output"
+          ],
+          "a_large_equal_b": [
+            "output"
+          ],
+          "a_less_b": [
+            "output"
+          ],
+          "a_not_equal_b": [
+            "output"
+          ],
+          "b": [
+            "input"
+          ]
+        }
+      }
+    },
+    "Logic--Or_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "then": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Logic--RunWorkflow_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "target": [
+            "edit"
+          ],
+          "then": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Logic--RunWorkflow_I2_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "target": [
+            "input"
+          ],
+          "then": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Logic--RunWorkflow_I3_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "target": [
+            "edit"
+          ],
+          "then": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Logic--RunWorkflow_I4_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "target": [
+            "edit"
+          ],
+          "then": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Logic--RunWorkflow_I5_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "target": [
+            "edit"
+          ],
+          "then": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Logic--RunWorkflow_I6_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "target": [
+            "edit"
+          ],
+          "then": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "Logic--RunWorkflow_I7_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "target": [
+            "edit"
+          ],
+          "then": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "MCP--McpClient_I1_E2": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "call": [
+            "input"
+          ],
+          "config": [
+            "edit",
+            "input"
+          ],
+          "result": [
+            "output"
+          ],
+          "tools": [
+            "output"
+          ]
+        }
+      }
+    },
+    "Me--BubbleUI_I2_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": true,
+        "custom_name": "",
+        "param_connects": {
+          "audio": [
+            "output"
+          ],
+          "capture_workflow": [
+            "edit"
+          ],
+          "stream_in_talk": [
+            "input"
+          ],
+          "talk_sentence": [
+            "input",
+            "edit"
+          ]
+        }
+      }
+    },
+    "Me--BubbleUI_I2_E2": {
+      "property": {
+        "custom_render_path": "bubble node/index.html",
+        "is_collapsed": false,
+        "custom_name": "Bubble",
+        "param_connects": {
+          "audio": [
+            "output"
+          ],
+          "capture_workflow": [
+            "edit"
+          ],
+          "stream_in_talk": [
+            "input"
+          ],
+          "talk_sentence": [
+            "input",
+            "edit"
+          ]
+        }
+      }
+    },
+    "System--Save_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "then": [
+            "output",
+            "input"
+          ]
+        }
+      }
+    },
+    "System--Save_I2_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "then": [
+            "output",
+            "input"
+          ]
+        }
+      }
+    },
+    "System--UpdateNode_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "ids": [
+            "edit"
+          ],
+          "then": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    "UI--Conversation_I1_E1": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": true,
+        "custom_name": "",
+        "param_connects": {
+          "chat_workflow": [
+            "edit"
+          ],
+          "compress_workflow": [
+            "edit"
+          ],
+          "messages": [
+            "input",
+            "output"
+          ],
+          "stream_in": [
+            "input"
+          ],
+          "stream_out": [
+            "input"
+          ]
+        }
+      }
+    },
+    "UI--Conversation_I1_E2": {
+      "property": {
+        "custom_render_path": "/assets/templates/conversation.html",
+        "is_collapsed": false,
+        "custom_name": "MainUI",
+        "param_connects": {
+          "append": [
+            "output"
+          ],
+          "chat_workflow": [
+            "edit"
+          ],
+          "compress_workflow": [
+            "edit"
+          ],
+          "messages": [
+            "input",
+            "output",
+            "edit"
+          ],
+          "stream_out": [
+            "input"
+          ],
+          "workspace": [
+            "output",
+            "edit"
+          ]
+        }
+      }
+    },
+    "UI--Conversation_I1_E3": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": true,
+        "custom_name": "",
+        "param_connects": {
+          "append": [
+            "input"
+          ],
+          "chat_workflow": [
+            "edit"
+          ],
+          "compress_workflow": [
+            "edit"
+          ],
+          "messages": [
+            "input",
+            "output"
+          ],
+          "stream_in": [
+            "input"
+          ],
+          "stream_out": [
+            "input"
+          ]
+        }
+      }
+    },
+    "UI--Conversation_I1_E4": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": true,
+        "custom_name": "",
+        "param_connects": {
+          "append": [
+            "input"
+          ],
+          "chat_workflow": [
+            "edit"
+          ],
+          "compress_workflow": [
+            "edit"
+          ],
+          "messages": [
+            "input",
+            "output"
+          ],
+          "stream_in": [
+            "input"
+          ],
+          "stream_out": [
+            "input"
+          ]
+        }
+      }
+    },
+    "UI--Conversation_I1_E5": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "append": [
+            "input"
+          ],
+          "chat_workflow": [
+            "edit"
+          ],
+          "compress_workflow": [
+            "edit"
+          ],
+          "messages": [
+            "input",
+            "output"
+          ],
+          "stream_in": [
+            "input"
+          ],
+          "stream_out": [
+            "input"
+          ]
+        }
+      }
+    },
+    "UI--Conversation_I1_E6": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "append": [
+            "input"
+          ],
+          "chat_workflow": [
+            "edit"
+          ],
+          "compress_workflow": [
+            "edit"
+          ],
+          "messages": [
+            "input",
+            "output"
+          ],
+          "stream_in": [
+            "input"
+          ],
+          "stream_out": [
+            "input"
+          ]
+        }
+      }
+    },
+    "UI--Conversation_I1_E7": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "append": [
+            "input"
+          ],
+          "chat_workflow": [
+            "edit"
+          ],
+          "compress_workflow": [
+            "edit"
+          ],
+          "messages": [
+            "input",
+            "output"
+          ],
+          "stream_in": [
+            "input"
+          ],
+          "stream_out": [
+            "input"
+          ]
+        }
+      }
+    },
+    "UI--Conversation_I1_E8": {
+      "property": {
+        "custom_render_path": "",
+        "is_collapsed": false,
+        "custom_name": "",
+        "param_connects": {
+          "append": [
+            "input"
+          ],
+          "chat_workflow": [
+            "edit"
+          ],
+          "compress_workflow": [
+            "edit"
+          ],
+          "messages": [
+            "input",
+            "output"
+          ],
+          "stream_in": [
+            "input"
+          ],
+          "stream_out": [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "workflows": {
+    "Bubble": {
+      "node_ids": [
+        "Audio--ASR--Transcribe_I1_E1",
+        "Json--Property--SetString_I5_E1",
+        "UI--Conversation_I1_E6",
+        "Logic--RunWorkflow_I6_E1",
+        "Me--BubbleUI_I2_E2"
+      ],
+      "edges": [
+        {
+          "fromNode": "UI--Conversation_I1_E6",
+          "fromParam": "messages",
+          "toNode": "Logic--RunWorkflow_I6_E1",
+          "toParam": "then"
+        },
+        {
+          "fromNode": "Me--BubbleUI_I2_E2",
+          "fromParam": "audio",
+          "toNode": "Audio--ASR--Transcribe_I1_E1",
+          "toParam": "audio"
+        },
+        {
+          "fromNode": "Json--Property--SetString_I5_E1",
+          "fromParam": "json",
+          "toNode": "UI--Conversation_I1_E6",
+          "toParam": "append"
+        },
+        {
+          "fromNode": "Audio--ASR--Transcribe_I1_E1",
+          "fromParam": "transcript",
+          "toNode": "Json--Property--SetString_I5_E1",
+          "toParam": "value"
+        }
+      ],
+      "property": {
+        "order": 6,
+        "collapsed": true
+      }
+    },
+    "bash": {
+      "node_ids": [
+        "Core--Container--Json_I3_E3",
+        "Json--Property--SetString_I1_E1",
+        "Core--Container--Json_I1_E3",
+        "Core--Container--String_I4_E2",
+        "Exec--Exec_I1_E1",
+        "Core--Container--Bool_I1_E2",
+        "Logic--Compare--CompareBool_I2_E1",
+        "Core--Container--Json_I16_E1",
+        "Core--Container--Json_I1_E6"
+      ],
+      "edges": [
+        {
+          "fromNode": "Json--Property--SetString_I1_E1",
+          "fromParam": "json",
+          "toNode": "Core--Container--Json_I1_E3",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Container--Json_I3_E3",
+          "fromParam": "json",
+          "toNode": "Exec--Exec_I1_E1",
+          "toParam": "input"
+        },
+        {
+          "fromNode": "Core--Container--String_I4_E2",
+          "fromParam": "string",
+          "toNode": "Exec--Exec_I1_E1",
+          "toParam": "workspace"
+        },
+        {
+          "fromNode": "Exec--Exec_I1_E1",
+          "fromParam": "log",
+          "toNode": "Json--Property--SetString_I1_E1",
+          "toParam": "value"
+        },
+        {
+          "fromNode": "Core--Container--Bool_I1_E2",
+          "fromParam": "bool",
+          "toNode": "Logic--Compare--CompareBool_I2_E1",
+          "toParam": "bool"
+        },
+        {
+          "fromNode": "Logic--Compare--CompareBool_I2_E1",
+          "fromParam": "true",
+          "toNode": "Core--Container--Json_I3_E3",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Logic--Compare--CompareBool_I2_E1",
+          "fromParam": "false",
+          "toNode": "Core--Container--Json_I16_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Container--Json_I16_E1",
+          "fromParam": "json",
+          "toNode": "Core--Container--Json_I1_E6",
+          "toParam": "json"
+        }
+      ],
+      "property": {
+        "order": 8,
+        "collapsed": true
+      }
+    },
+    "compress_workflow": {
+      "node_ids": [
+        "Core--Container--Json_I4_E1",
+        "LLM--OpenAI--Chat_I1_E2",
+        "Core--Container--Int_I1_E2",
+        "Logic--Compare--CompareInt_I1_E1",
+        "Core--Container--Int_I2_E1",
+        "UI--Conversation_I1_E7",
+        "UI--Conversation_I1_E8",
+        "Core--Format--Json2List_I1_E1",
+        "Core--Container--String_I2_E1"
+      ],
+      "edges": [
+        {
+          "fromNode": "Core--Container--Int_I1_E2",
+          "fromParam": "int",
+          "toNode": "Logic--Compare--CompareInt_I1_E1",
+          "toParam": "a"
+        },
+        {
+          "fromNode": "Core--Container--Int_I2_E1",
+          "fromParam": "int",
+          "toNode": "Logic--Compare--CompareInt_I1_E1",
+          "toParam": "b"
+        },
+        {
+          "fromNode": "Logic--Compare--CompareInt_I1_E1",
+          "fromParam": "a_large_equal_b",
+          "toNode": "Core--Container--Json_I4_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Container--Json_I4_E1",
+          "fromParam": "json",
+          "toNode": "UI--Conversation_I1_E7",
+          "toParam": "append"
+        },
+        {
+          "fromNode": "UI--Conversation_I1_E7",
+          "fromParam": "messages",
+          "toNode": "LLM--OpenAI--Chat_I1_E2",
+          "toParam": "messages"
+        },
+        {
+          "fromNode": "LLM--OpenAI--Chat_I1_E2",
+          "fromParam": "reply",
+          "toNode": "Core--Format--Json2List_I1_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Format--Json2List_I1_E1",
+          "fromParam": "list",
+          "toNode": "UI--Conversation_I1_E8",
+          "toParam": "messages"
+        }
+      ],
+      "property": {
+        "order": 7,
+        "collapsed": true
+      }
+    },
+    "edit": {
+      "node_ids": [
+        "Exec--File--Edit_I1_E1",
+        "Core--Container--Json_I3_E6",
+        "Core--Container--Json_I1_E7",
+        "Json--Property--SetString_I6_E1",
+        "Core--Container--String_I4_E3"
+      ],
+      "edges": [
+        {
+          "fromNode": "Core--Container--Json_I3_E6",
+          "fromParam": "json",
+          "toNode": "Exec--File--Edit_I1_E1",
+          "toParam": "input"
+        },
+        {
+          "fromNode": "Exec--File--Edit_I1_E1",
+          "fromParam": "log",
+          "toNode": "Json--Property--SetString_I6_E1",
+          "toParam": "value"
+        },
+        {
+          "fromNode": "Json--Property--SetString_I6_E1",
+          "fromParam": "json",
+          "toNode": "Core--Container--Json_I1_E7",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Container--String_I4_E3",
+          "fromParam": "string",
+          "toNode": "Exec--File--Edit_I1_E1",
+          "toParam": "workspace"
+        }
+      ],
+      "property": {
+        "order": 11,
+        "collapsed": true
+      }
+    },
+    "grep": {
+      "node_ids": [
+        "Exec--File--Grep_I1_E1",
+        "Core--Container--Json_I3_E9",
+        "Json--Property--SetString_I9_E1",
+        "Core--Container--Json_I1_E10",
+        "Core--Container--String_I4_E6"
+      ],
+      "edges": [
+        {
+          "fromNode": "Core--Container--Json_I3_E9",
+          "fromParam": "json",
+          "toNode": "Exec--File--Grep_I1_E1",
+          "toParam": "input"
+        },
+        {
+          "fromNode": "Exec--File--Grep_I1_E1",
+          "fromParam": "log",
+          "toNode": "Json--Property--SetString_I9_E1",
+          "toParam": "value"
+        },
+        {
+          "fromNode": "Json--Property--SetString_I9_E1",
+          "fromParam": "json",
+          "toNode": "Core--Container--Json_I1_E10",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Container--String_I4_E6",
+          "fromParam": "string",
+          "toNode": "Exec--File--Grep_I1_E1",
+          "toParam": "workspace"
+        }
+      ],
+      "property": {
+        "order": 14,
+        "collapsed": true
+      }
+    },
+    "main_cycle": {
+      "node_ids": [
+        "LLM--OpenAI--Chat_I1_E1",
+        "Logic--RunWorkflow_I1_E1",
+        "Json--Property--GetJson_I1_E1",
+        "Core--Container--List_I2_E1",
+        "Logic--RunWorkflow_I4_E1",
+        "UI--Conversation_I1_E1",
+        "UI--Conversation_I1_E2",
+        "UI--Conversation_I1_E3",
+        "Json--Property--GetInt_I1_E1",
+        "Core--Container--Int_I1_E1",
+        "Logic--RunWorkflow_I5_E1",
+        "Json--JsonStack_I1_E1",
+        "System--Save_I1_E1",
+        "Core--Container--Json_I7_E1",
+        "Core--Container--String_I4_E1",
+        "Core--Container--List_I1_E1",
+        "Core--Container--Messages_I1_E2"
+      ],
+      "edges": [
+        {
+          "fromNode": "LLM--OpenAI--Chat_I1_E1",
+          "fromParam": "reply",
+          "toNode": "Json--Property--GetJson_I1_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Json--Property--GetJson_I1_E1",
+          "fromParam": "value",
+          "toNode": "Core--Container--List_I2_E1",
+          "toParam": "list"
+        },
+        {
+          "fromNode": "Core--Container--List_I2_E1",
+          "fromParam": "list",
+          "toNode": "Logic--RunWorkflow_I1_E1",
+          "toParam": "then"
+        },
+        {
+          "fromNode": "Logic--RunWorkflow_I1_E1",
+          "fromParam": "then",
+          "toNode": "Logic--RunWorkflow_I4_E1",
+          "toParam": "then"
+        },
+        {
+          "fromNode": "LLM--OpenAI--Chat_I1_E1",
+          "fromParam": "stream_out",
+          "toNode": "UI--Conversation_I1_E1",
+          "toParam": "stream_in"
+        },
+        {
+          "fromNode": "UI--Conversation_I1_E3",
+          "fromParam": "messages",
+          "toNode": "Logic--RunWorkflow_I1_E1",
+          "toParam": "then"
+        },
+        {
+          "fromNode": "LLM--OpenAI--Chat_I1_E1",
+          "fromParam": "tokens",
+          "toNode": "Json--Property--GetInt_I1_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Json--Property--GetInt_I1_E1",
+          "fromParam": "value",
+          "toNode": "Core--Container--Int_I1_E1",
+          "toParam": "int"
+        },
+        {
+          "fromNode": "Json--JsonStack_I1_E1",
+          "fromParam": "out",
+          "toNode": "LLM--OpenAI--Chat_I1_E1",
+          "toParam": "messages"
+        },
+        {
+          "fromNode": "Logic--RunWorkflow_I4_E1",
+          "fromParam": "then",
+          "toNode": "System--Save_I1_E1",
+          "toParam": "then"
+        },
+        {
+          "fromNode": "UI--Conversation_I1_E2",
+          "fromParam": "workspace",
+          "toNode": "Core--Container--String_I4_E1",
+          "toParam": "string"
+        },
+        {
+          "fromNode": "UI--Conversation_I1_E2",
+          "fromParam": "messages",
+          "toNode": "Json--JsonStack_I1_E1",
+          "toParam": "in2"
+        },
+        {
+          "fromNode": "UI--Conversation_I1_E2",
+          "fromParam": "messages",
+          "toNode": "Logic--RunWorkflow_I5_E1",
+          "toParam": "then"
+        },
+        {
+          "fromNode": "LLM--OpenAI--Chat_I1_E1",
+          "fromParam": "reply",
+          "toNode": "UI--Conversation_I1_E3",
+          "toParam": "append"
+        },
+        {
+          "fromNode": "Core--Container--String_I4_E1",
+          "fromParam": "string",
+          "toNode": "Logic--RunWorkflow_I1_E1",
+          "toParam": "then"
+        },
+        {
+          "fromNode": "Logic--RunWorkflow_I5_E1",
+          "fromParam": "then",
+          "toNode": "Core--Container--Messages_I1_E2",
+          "toParam": "messages"
+        },
+        {
+          "fromNode": "Core--Container--Messages_I1_E2",
+          "fromParam": "messages",
+          "toNode": "Json--JsonStack_I1_E1",
+          "toParam": "in1"
+        },
+        {
+          "fromNode": "Core--Container--List_I1_E1",
+          "fromParam": "list",
+          "toNode": "LLM--OpenAI--Chat_I1_E1",
+          "toParam": "tools"
+        }
+      ],
+      "property": {
+        "order": 3,
+        "collapsed": false
+      }
+    },
+    "mcp_server": {
+      "node_ids": [
+        "MCP--McpClient_I1_E2",
+        "Core--Container--Json_I6_E2",
+        "Core--Container--Json_I1_E5",
+        "Core--Container--List_I9_E2"
+      ],
+      "edges": [
+        {
+          "fromNode": "Core--Container--Json_I6_E2",
+          "fromParam": "json",
+          "toNode": "MCP--McpClient_I1_E2",
+          "toParam": "call"
+        },
+        {
+          "fromNode": "MCP--McpClient_I1_E2",
+          "fromParam": "result",
+          "toNode": "Core--Container--Json_I1_E5",
+          "toParam": "json"
+        }
+      ],
+      "property": {
+        "order": 5,
+        "collapsed": true
+      }
+    },
+    "read": {
+      "node_ids": [
+        "Exec--File--Read_I1_E1",
+        "Core--Container--Json_I3_E7",
+        "Json--Property--SetString_I7_E1",
+        "Core--Container--Json_I1_E8",
+        "Core--Container--String_I4_E4"
+      ],
+      "edges": [
+        {
+          "fromNode": "Core--Container--Json_I3_E7",
+          "fromParam": "json",
+          "toNode": "Exec--File--Read_I1_E1",
+          "toParam": "input"
+        },
+        {
+          "fromNode": "Exec--File--Read_I1_E1",
+          "fromParam": "log",
+          "toNode": "Json--Property--SetString_I7_E1",
+          "toParam": "value"
+        },
+        {
+          "fromNode": "Json--Property--SetString_I7_E1",
+          "fromParam": "json",
+          "toNode": "Core--Container--Json_I1_E8",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Container--String_I4_E4",
+          "fromParam": "string",
+          "toNode": "Exec--File--Read_I1_E1",
+          "toParam": "workspace"
+        }
+      ],
+      "property": {
+        "order": 12,
+        "collapsed": true
+      }
+    },
+    "read_image": {
+      "node_ids": [
+        "LLM--AddMedia_I1_E1",
+        "Core--Container--Json_I3_E4",
+        "Json--Property--GetString_I3_E1",
+        "Logic--After_I2_E1",
+        "Core--Container--Json_I1_E4",
+        "UI--Conversation_I1_E5",
+        "Core--Container--String_I4_E7",
+        "Logic--Compare--CompareBool_I1_E1",
+        "Core--Container--Json_I11_E1",
+        "Core--Container--Json_I12_E1",
+        "Core--Container--Json_I1_E13",
+        "Core--Container--Json_I13_E1"
+      ],
+      "edges": [
+        {
+          "fromNode": "Core--Container--Json_I3_E4",
+          "fromParam": "json",
+          "toNode": "Json--Property--GetString_I3_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Json--Property--GetString_I3_E1",
+          "fromParam": "value",
+          "toNode": "LLM--AddMedia_I1_E1",
+          "toParam": "path"
+        },
+        {
+          "fromNode": "UI--Conversation_I1_E5",
+          "fromParam": "messages",
+          "toNode": "Logic--After_I2_E1",
+          "toParam": "then"
+        },
+        {
+          "fromNode": "Core--Container--String_I4_E7",
+          "fromParam": "string",
+          "toNode": "LLM--AddMedia_I1_E1",
+          "toParam": "workspace"
+        },
+        {
+          "fromNode": "LLM--AddMedia_I1_E1",
+          "fromParam": "file_exist",
+          "toNode": "Logic--Compare--CompareBool_I1_E1",
+          "toParam": "bool"
+        },
+        {
+          "fromNode": "Logic--After_I2_E1",
+          "fromParam": "then",
+          "toNode": "Core--Container--Json_I11_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Container--Json_I11_E1",
+          "fromParam": "json",
+          "toNode": "Core--Container--Json_I1_E4",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Container--Json_I12_E1",
+          "fromParam": "json",
+          "toNode": "Core--Container--Json_I1_E13",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Logic--Compare--CompareBool_I1_E1",
+          "fromParam": "false",
+          "toNode": "Core--Container--Json_I12_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Container--Json_I13_E1",
+          "fromParam": "json",
+          "toNode": "LLM--AddMedia_I1_E1",
+          "toParam": "message"
+        },
+        {
+          "fromNode": "LLM--AddMedia_I1_E1",
+          "fromParam": "message",
+          "toNode": "UI--Conversation_I1_E5",
+          "toParam": "append"
+        },
+        {
+          "fromNode": "Logic--Compare--CompareBool_I1_E1",
+          "fromParam": "true",
+          "toNode": "UI--Conversation_I1_E5",
+          "toParam": "messages"
+        }
+      ],
+      "property": {
+        "order": 9,
+        "collapsed": true
+      }
+    },
+    "settings_workflow": {
+      "node_ids": [
+        "Core--Container--Json_I5_E1",
+        "Json--Property--GetString_I2_E1",
+        "Json--Property--GetString_I4_E1",
+        "Json--Property--GetString_I6_E1",
+        "Json--Property--GetBool_I1_E1",
+        "Json--Property--GetBool_I2_E1",
+        "LLM--OpenAI--Chat_I1_E3",
+        "Core--Container--Json_I14_E1",
+        "Core--Container--Bool_I1_E1",
+        "Core--Container--Bool_I2_E1",
+        "Core--Container--Json_I15_E1",
+        "Json--Property--GetInt_I2_E1",
+        "Core--Container--Int_I2_E2",
+        "System--Save_I2_E1"
+      ],
+      "edges": [
+        {
+          "fromNode": "Core--Container--Json_I5_E1",
+          "fromParam": "json",
+          "toNode": "Json--Property--GetString_I2_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Container--Json_I5_E1",
+          "fromParam": "json",
+          "toNode": "Json--Property--GetString_I4_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Container--Json_I5_E1",
+          "fromParam": "json",
+          "toNode": "Json--Property--GetString_I6_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Container--Json_I5_E1",
+          "fromParam": "json",
+          "toNode": "Json--Property--GetBool_I1_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Container--Json_I5_E1",
+          "fromParam": "json",
+          "toNode": "Json--Property--GetBool_I2_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Json--Property--GetString_I6_E1",
+          "fromParam": "value",
+          "toNode": "LLM--OpenAI--Chat_I1_E3",
+          "toParam": "api"
+        },
+        {
+          "fromNode": "Json--Property--GetString_I4_E1",
+          "fromParam": "value",
+          "toNode": "LLM--OpenAI--Chat_I1_E3",
+          "toParam": "endpoint"
+        },
+        {
+          "fromNode": "Json--Property--GetString_I2_E1",
+          "fromParam": "value",
+          "toNode": "LLM--OpenAI--Chat_I1_E3",
+          "toParam": "model"
+        },
+        {
+          "fromNode": "Core--Container--Json_I14_E1",
+          "fromParam": "json",
+          "toNode": "LLM--OpenAI--Chat_I1_E3",
+          "toParam": "messages"
+        },
+        {
+          "fromNode": "Json--Property--GetBool_I1_E1",
+          "fromParam": "value",
+          "toNode": "Core--Container--Bool_I1_E1",
+          "toParam": "bool"
+        },
+        {
+          "fromNode": "Json--Property--GetBool_I2_E1",
+          "fromParam": "value",
+          "toNode": "Core--Container--Bool_I2_E1",
+          "toParam": "bool"
+        },
+        {
+          "fromNode": "LLM--OpenAI--Chat_I1_E3",
+          "fromParam": "reply",
+          "toNode": "Core--Container--Json_I15_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Container--Json_I5_E1",
+          "fromParam": "json",
+          "toNode": "Json--Property--GetInt_I2_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Json--Property--GetInt_I2_E1",
+          "fromParam": "value",
+          "toNode": "Core--Container--Int_I2_E2",
+          "toParam": "int"
+        },
+        {
+          "fromNode": "Core--Container--Json_I15_E1",
+          "fromParam": "json",
+          "toNode": "System--Save_I2_E1",
+          "toParam": "then"
+        }
+      ],
+      "property": {
+        "order": 1,
+        "collapsed": true
+      }
+    },
+    "system_prompt": {
+      "node_ids": [
+        "Core--Container--List_I3_E1",
+        "Core--Container--Json_I8_E1",
+        "Core--Container--Json_I9_E1",
+        "Core--Container--Json_I10_E1",
+        "Core--Container--List_I5_E1",
+        "Core--Container--List_I1_E3",
+        "Json--JsonStack_I2_E1",
+        "Core--Container--List_I4_E1",
+        "Core--Container--List_I6_E1",
+        "Core--Container--List_I7_E1",
+        "Json--JsonStack_I3_E1",
+        "Core--Container--List_I8_E1",
+        "Core--Container--List_I9_E1",
+        "Core--Container--Messages_I1_E1"
+      ],
+      "edges": [
+        {
+          "fromNode": "Core--Container--Json_I9_E1",
+          "fromParam": "json",
+          "toNode": "Core--Container--List_I3_E1",
+          "toParam": "list"
+        },
+        {
+          "fromNode": "Core--Container--Json_I10_E1",
+          "fromParam": "json",
+          "toNode": "Core--Container--List_I3_E1",
+          "toParam": "append"
+        },
+        {
+          "fromNode": "Core--Container--Json_I8_E1",
+          "fromParam": "json",
+          "toNode": "Core--Container--List_I5_E1",
+          "toParam": "append"
+        },
+        {
+          "fromNode": "Core--Container--List_I3_E1",
+          "fromParam": "list",
+          "toNode": "Core--Container--List_I5_E1",
+          "toParam": "list"
+        },
+        {
+          "fromNode": "Core--Container--List_I7_E1",
+          "fromParam": "list",
+          "toNode": "Json--JsonStack_I2_E1",
+          "toParam": "in3"
+        },
+        {
+          "fromNode": "Core--Container--List_I4_E1",
+          "fromParam": "list",
+          "toNode": "Json--JsonStack_I2_E1",
+          "toParam": "in1"
+        },
+        {
+          "fromNode": "Core--Container--List_I6_E1",
+          "fromParam": "list",
+          "toNode": "Json--JsonStack_I2_E1",
+          "toParam": "in2"
+        },
+        {
+          "fromNode": "Json--JsonStack_I2_E1",
+          "fromParam": "out",
+          "toNode": "Json--JsonStack_I3_E1",
+          "toParam": "in1"
+        },
+        {
+          "fromNode": "Core--Container--List_I8_E1",
+          "fromParam": "list",
+          "toNode": "Json--JsonStack_I3_E1",
+          "toParam": "in2"
+        },
+        {
+          "fromNode": "Json--JsonStack_I3_E1",
+          "fromParam": "out",
+          "toNode": "Core--Container--List_I1_E3",
+          "toParam": "list"
+        },
+        {
+          "fromNode": "Core--Container--List_I9_E1",
+          "fromParam": "list",
+          "toNode": "Json--JsonStack_I3_E1",
+          "toParam": "in3"
+        },
+        {
+          "fromNode": "Core--Container--List_I5_E1",
+          "fromParam": "list",
+          "toNode": "Core--Container--Messages_I1_E1",
+          "toParam": "messages"
+        }
+      ],
+      "property": {
+        "order": 2,
+        "collapsed": true
+      }
+    },
+    "talk": {
+      "node_ids": [
+        "Core--Container--Json_I1_E2",
+        "Audio--TTS--Speech_I2_E1",
+        "Core--Container--Json_I3_E2",
+        "Json--Property--GetString_I1_E1",
+        "Core--Container--Json_I2_E1",
+        "Me--BubbleUI_I2_E1",
+        "System--UpdateNode_I1_E1",
+        "Core--Container--Bool_I2_E2",
+        "Logic--Compare--CompareBool_I3_E1",
+        "Core--Container--Json_I17_E1",
+        "Core--Container--Json_I1_E14"
+      ],
+      "edges": [
+        {
+          "fromNode": "Core--Container--Json_I3_E2",
+          "fromParam": "json",
+          "toNode": "Json--Property--GetString_I1_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Json--Property--GetString_I1_E1",
+          "fromParam": "value",
+          "toNode": "Audio--TTS--Speech_I2_E1",
+          "toParam": "text"
+        },
+        {
+          "fromNode": "Core--Container--Json_I2_E1",
+          "fromParam": "json",
+          "toNode": "Core--Container--Json_I1_E2",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Audio--TTS--Speech_I2_E1",
+          "fromParam": "stream_out",
+          "toNode": "Me--BubbleUI_I2_E1",
+          "toParam": "stream_in_talk"
+        },
+        {
+          "fromNode": "Json--Property--GetString_I1_E1",
+          "fromParam": "value",
+          "toNode": "Me--BubbleUI_I2_E1",
+          "toParam": "talk_sentence"
+        },
+        {
+          "fromNode": "Audio--TTS--Speech_I2_E1",
+          "fromParam": "audio_out",
+          "toNode": "System--UpdateNode_I1_E1",
+          "toParam": "then"
+        },
+        {
+          "fromNode": "System--UpdateNode_I1_E1",
+          "fromParam": "then",
+          "toNode": "Core--Container--Json_I2_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Container--Bool_I2_E2",
+          "fromParam": "bool",
+          "toNode": "Logic--Compare--CompareBool_I3_E1",
+          "toParam": "bool"
+        },
+        {
+          "fromNode": "Logic--Compare--CompareBool_I3_E1",
+          "fromParam": "true",
+          "toNode": "Core--Container--Json_I3_E2",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Container--Json_I17_E1",
+          "fromParam": "json",
+          "toNode": "Core--Container--Json_I1_E14",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Logic--Compare--CompareBool_I3_E1",
+          "fromParam": "false",
+          "toNode": "Core--Container--Json_I17_E1",
+          "toParam": "json"
+        }
+      ],
+      "property": {
+        "order": 10,
+        "collapsed": true
+      }
+    },
+    "terminal_create": {
+      "node_ids": [
+        "Exec--Terminal--Create_I1_E1",
+        "Core--Container--Json_I3_E11",
+        "Json--Property--SetString_I11_E1",
+        "Core--Container--Json_I1_E12",
+        "Core--Container--Bool_I1_E3",
+        "Logic--Compare--CompareBool_I4_E1",
+        "Core--Container--Json_I1_E15",
+        "Core--Container--Json_I18_E1"
+      ],
+      "edges": [
+        {
+          "fromNode": "Core--Container--Json_I3_E11",
+          "fromParam": "json",
+          "toNode": "Exec--Terminal--Create_I1_E1",
+          "toParam": "input"
+        },
+        {
+          "fromNode": "Exec--Terminal--Create_I1_E1",
+          "fromParam": "log",
+          "toNode": "Json--Property--SetString_I11_E1",
+          "toParam": "value"
+        },
+        {
+          "fromNode": "Json--Property--SetString_I11_E1",
+          "fromParam": "json",
+          "toNode": "Core--Container--Json_I1_E12",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Container--Bool_I1_E3",
+          "fromParam": "bool",
+          "toNode": "Logic--Compare--CompareBool_I4_E1",
+          "toParam": "bool"
+        },
+        {
+          "fromNode": "Logic--Compare--CompareBool_I4_E1",
+          "fromParam": "true",
+          "toNode": "Core--Container--Json_I3_E11",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Container--Json_I18_E1",
+          "fromParam": "json",
+          "toNode": "Core--Container--Json_I1_E15",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Logic--Compare--CompareBool_I4_E1",
+          "fromParam": "false",
+          "toNode": "Core--Container--Json_I18_E1",
+          "toParam": "json"
+        }
+      ],
+      "property": {
+        "order": 16,
+        "collapsed": true
+      }
+    },
+    "terminal_read": {
+      "node_ids": [
+        "Exec--Terminal--Read_I1_E1",
+        "Core--Container--Json_I3_E10",
+        "Json--Property--GetString_I5_E1",
+        "Json--Property--SetString_I10_E1",
+        "Core--Container--Json_I1_E11"
+      ],
+      "edges": [
+        {
+          "fromNode": "Core--Container--Json_I3_E10",
+          "fromParam": "json",
+          "toNode": "Json--Property--GetString_I5_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Json--Property--GetString_I5_E1",
+          "fromParam": "value",
+          "toNode": "Exec--Terminal--Read_I1_E1",
+          "toParam": "name"
+        },
+        {
+          "fromNode": "Exec--Terminal--Read_I1_E1",
+          "fromParam": "log",
+          "toNode": "Json--Property--SetString_I10_E1",
+          "toParam": "value"
+        },
+        {
+          "fromNode": "Json--Property--SetString_I10_E1",
+          "fromParam": "json",
+          "toNode": "Core--Container--Json_I1_E11",
+          "toParam": "json"
+        }
+      ],
+      "property": {
+        "order": 15,
+        "collapsed": true
+      }
+    },
+    "tool_cycle": {
+      "node_ids": [
+        "Core--Container--List_I2_E2",
+        "LLM--OpenAI--ToolCallParser_I1_E1",
+        "Logic--RunWorkflow_I2_E1",
+        "LLM--OpenAI--ToolResultBuilder_I1_E1",
+        "Core--Container--Json_I1_E1",
+        "Logic--RunWorkflow_I3_E1",
+        "Core--Container--Json_I3_E1",
+        "UI--Conversation_I1_E4",
+        "Core--Container--Json_I6_E1",
+        "Logic--RunWorkflow_I7_E1",
+        "Logic--Or_I1_E1",
+        "Core--Calculator--StringStart_I1_E1"
+      ],
+      "edges": [
+        {
+          "fromNode": "Core--Container--Json_I1_E1",
+          "fromParam": "json",
+          "toNode": "LLM--OpenAI--ToolResultBuilder_I1_E1",
+          "toParam": "content"
+        },
+        {
+          "fromNode": "LLM--OpenAI--ToolCallParser_I1_E1",
+          "fromParam": "argument",
+          "toNode": "Core--Container--Json_I3_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "LLM--OpenAI--ToolCallParser_I1_E1",
+          "fromParam": "name",
+          "toNode": "Logic--RunWorkflow_I2_E1",
+          "toParam": "target"
+        },
+        {
+          "fromNode": "Core--Container--Json_I3_E1",
+          "fromParam": "json",
+          "toNode": "Logic--RunWorkflow_I2_E1",
+          "toParam": "then"
+        },
+        {
+          "fromNode": "UI--Conversation_I1_E4",
+          "fromParam": "messages",
+          "toNode": "Logic--RunWorkflow_I3_E1",
+          "toParam": "then"
+        },
+        {
+          "fromNode": "LLM--OpenAI--ToolResultBuilder_I1_E1",
+          "fromParam": "result",
+          "toNode": "UI--Conversation_I1_E4",
+          "toParam": "append"
+        },
+        {
+          "fromNode": "LLM--OpenAI--ToolCallParser_I1_E1",
+          "fromParam": "id",
+          "toNode": "LLM--OpenAI--ToolResultBuilder_I1_E1",
+          "toParam": "id"
+        },
+        {
+          "fromNode": "Core--Container--List_I2_E2",
+          "fromParam": "popout",
+          "toNode": "Core--Container--Json_I6_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Container--Json_I6_E1",
+          "fromParam": "json",
+          "toNode": "LLM--OpenAI--ToolCallParser_I1_E1",
+          "toParam": "call"
+        },
+        {
+          "fromNode": "Logic--RunWorkflow_I2_E1",
+          "fromParam": "then",
+          "toNode": "Logic--Or_I1_E1",
+          "toParam": "then"
+        },
+        {
+          "fromNode": "Logic--Or_I1_E1",
+          "fromParam": "then",
+          "toNode": "Core--Container--Json_I1_E1",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Logic--RunWorkflow_I7_E1",
+          "fromParam": "then",
+          "toNode": "Logic--Or_I1_E1",
+          "toParam": "then"
+        },
+        {
+          "fromNode": "LLM--OpenAI--ToolCallParser_I1_E1",
+          "fromParam": "name",
+          "toNode": "Core--Calculator--StringStart_I1_E1",
+          "toParam": "string"
+        },
+        {
+          "fromNode": "Core--Calculator--StringStart_I1_E1",
+          "fromParam": "true",
+          "toNode": "Logic--RunWorkflow_I7_E1",
+          "toParam": "then"
+        },
+        {
+          "fromNode": "Core--Calculator--StringStart_I1_E1",
+          "fromParam": "false",
+          "toNode": "Logic--RunWorkflow_I2_E1",
+          "toParam": "then"
+        }
+      ],
+      "property": {
+        "order": 4,
+        "collapsed": true
+      }
+    },
+    "write": {
+      "node_ids": [
+        "Exec--File--Write_I1_E1",
+        "Core--Container--Json_I3_E8",
+        "Json--Property--SetString_I8_E1",
+        "Core--Container--Json_I1_E9",
+        "Core--Container--String_I4_E5"
+      ],
+      "edges": [
+        {
+          "fromNode": "Core--Container--Json_I3_E8",
+          "fromParam": "json",
+          "toNode": "Exec--File--Write_I1_E1",
+          "toParam": "input"
+        },
+        {
+          "fromNode": "Exec--File--Write_I1_E1",
+          "fromParam": "log",
+          "toNode": "Json--Property--SetString_I8_E1",
+          "toParam": "value"
+        },
+        {
+          "fromNode": "Json--Property--SetString_I8_E1",
+          "fromParam": "json",
+          "toNode": "Core--Container--Json_I1_E9",
+          "toParam": "json"
+        },
+        {
+          "fromNode": "Core--Container--String_I4_E5",
+          "fromParam": "string",
+          "toNode": "Exec--File--Write_I1_E1",
+          "toParam": "workspace"
+        }
+      ],
+      "property": {
+        "order": 13,
+        "collapsed": true
+      }
+    }
+  },
+  "layouts": {
+    "workflow_layouts": {
+      "Bubble": {
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        }
+      },
+      "bash": {
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        }
+      },
+      "compress_workflow": {
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        }
+      },
+      "edit": {
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        }
+      },
+      "grep": {
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        }
+      },
+      "main_cycle": {
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        }
+      },
+      "mcp_server": {
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        }
+      },
+      "read": {
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        }
+      },
+      "read_image": {
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        }
+      },
+      "settings_workflow": {
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        }
+      },
+      "system_prompt": {
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        }
+      },
+      "talk": {
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        }
+      },
+      "terminal_create": {
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        }
+      },
+      "terminal_read": {
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        }
+      },
+      "tool_cycle": {
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        }
+      },
+      "write": {
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        }
+      }
+    },
+    "node_layouts": {
+      "Audio--ASR--Transcribe_I1_E1": {
+        "x": 1093,
+        "y": 27,
+        "w": 275,
+        "h": 160
+      },
+      "Audio--TTS--Speech_I2_E1": {
+        "x": 792,
+        "y": 65,
+        "w": 274,
+        "h": 318
+      },
+      "Core--Calculator--StringStart_I1_E1": {
+        "x": 298,
+        "y": 35,
+        "w": 200,
+        "h": 109
+      },
+      "Core--Container--Bool_I1_E1": {
+        "x": 1331,
+        "y": 345,
+        "w": 200,
+        "h": 85
+      },
+      "Core--Container--Bool_I1_E2": {
+        "x": -470,
+        "y": 159,
+        "w": 200,
+        "h": 85
+      },
+      "Core--Container--Bool_I1_E3": {
+        "x": -186,
+        "y": 104,
+        "w": 200,
+        "h": 85
+      },
+      "Core--Container--Bool_I2_E1": {
+        "x": 1335,
+        "y": 450,
+        "w": 200,
+        "h": 85
+      },
+      "Core--Container--Bool_I2_E2": {
+        "x": -184,
+        "y": 423,
+        "w": 200,
+        "h": 85
+      },
+      "Core--Container--Int_I1_E1": {
+        "x": 1686,
+        "y": 268,
+        "w": 200,
+        "h": 85
+      },
+      "Core--Container--Int_I1_E2": {
+        "x": -301,
+        "y": 19,
+        "w": 200,
+        "h": 85
+      },
+      "Core--Container--Int_I2_E1": {
+        "x": -306,
+        "y": 135,
+        "w": 200,
+        "h": 85
+      },
+      "Core--Container--Int_I2_E2": {
+        "x": 1333,
+        "y": 549,
+        "w": 200,
+        "h": 85
+      },
+      "Core--Container--Json_I10_E1": {
+        "x": 438,
+        "y": 142,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I11_E1": {
+        "x": 2097,
+        "y": -147,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I12_E1": {
+        "x": 1618,
+        "y": 163,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I13_E1": {
+        "x": 628,
+        "y": -120,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I14_E1": {
+        "x": 1002,
+        "y": -150,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I15_E1": {
+        "x": 1570,
+        "y": 54,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I16_E1": {
+        "x": 87,
+        "y": 341,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I17_E1": {
+        "x": 328,
+        "y": 518,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I18_E1": {
+        "x": 407,
+        "y": 308,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I1_E1": {
+        "x": 1069,
+        "y": 107,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I1_E10": {
+        "x": 1263,
+        "y": 111,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I1_E11": {
+        "x": 1159,
+        "y": 65,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I1_E12": {
+        "x": 1203,
+        "y": 48,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I1_E13": {
+        "x": 2312,
+        "y": 162,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I1_E14": {
+        "x": 564,
+        "y": 520,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I1_E15": {
+        "x": 670,
+        "y": 320,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I1_E2": {
+        "x": 1662,
+        "y": 159,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I1_E3": {
+        "x": 1204,
+        "y": 76,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I1_E4": {
+        "x": 2325,
+        "y": -139,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I1_E5": {
+        "x": 846,
+        "y": 119,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I1_E6": {
+        "x": 341,
+        "y": 344,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I1_E7": {
+        "x": 1100,
+        "y": 62,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I1_E8": {
+        "x": 1141,
+        "y": 142,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I1_E9": {
+        "x": 1232,
+        "y": 102,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I2_E1": {
+        "x": 1443,
+        "y": 160,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I3_E1": {
+        "x": 299,
+        "y": 233,
+        "w": 200,
+        "h": 59
+      },
+      "Core--Container--Json_I3_E10": {
+        "x": 151,
+        "y": 104,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I3_E11": {
+        "x": 400,
+        "y": 46,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I3_E2": {
+        "x": 311,
+        "y": 74,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I3_E3": {
+        "x": 82,
+        "y": 92,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I3_E4": {
+        "x": 381,
+        "y": 86,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I3_E6": {
+        "x": 209,
+        "y": 52,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I3_E7": {
+        "x": 348,
+        "y": 138,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I3_E8": {
+        "x": 403,
+        "y": 88,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I3_E9": {
+        "x": 461,
+        "y": 74,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I4_E1": {
+        "x": 185,
+        "y": 65,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I5_E1": {
+        "x": 433,
+        "y": 51,
+        "w": 525,
+        "h": 488
+      },
+      "Core--Container--Json_I6_E1": {
+        "x": -189,
+        "y": 100,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I6_E2": {
+        "x": 346,
+        "y": 126,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I7_E1": {
+        "x": 1687,
+        "y": 577,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I8_E1": {
+        "x": 681,
+        "y": 141,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--Json_I9_E1": {
+        "x": 209,
+        "y": 143,
+        "w": 200,
+        "h": 193
+      },
+      "Core--Container--List_I1_E1": {
+        "x": 899,
+        "y": 223,
+        "w": 200,
+        "h": 59
+      },
+      "Core--Container--List_I1_E3": {
+        "x": 1480,
+        "y": 553,
+        "w": 841,
+        "h": 690
+      },
+      "Core--Container--List_I2_E1": {
+        "x": 1687,
+        "y": 152,
+        "w": 200,
+        "h": 83
+      },
+      "Core--Container--List_I2_E2": {
+        "x": -428,
+        "y": 99,
+        "w": 200,
+        "h": 83
+      },
+      "Core--Container--List_I3_E1": {
+        "x": 683,
+        "y": 50,
+        "w": 200,
+        "h": 83
+      },
+      "Core--Container--List_I4_E1": {
+        "x": 308,
+        "y": 666,
+        "w": 270,
+        "h": 369
+      },
+      "Core--Container--List_I5_E1": {
+        "x": 916,
+        "y": 47,
+        "w": 200,
+        "h": 83
+      },
+      "Core--Container--List_I6_E1": {
+        "x": 595,
+        "y": 668,
+        "w": 264,
+        "h": 365
+      },
+      "Core--Container--List_I7_E1": {
+        "x": 880,
+        "y": 671,
+        "w": 257,
+        "h": 361
+      },
+      "Core--Container--List_I8_E1": {
+        "x": 1155,
+        "y": 672,
+        "w": 250,
+        "h": 358
+      },
+      "Core--Container--List_I9_E1": {
+        "x": 1157,
+        "y": 1062,
+        "w": 200,
+        "h": 217
+      },
+      "Core--Container--List_I9_E2": {
+        "x": 850,
+        "y": -121,
+        "w": 200,
+        "h": 217
+      },
+      "Core--Container--Messages_I1_E1": {
+        "x": 1481,
+        "y": -150,
+        "w": 838,
+        "h": 688
+      },
+      "Core--Container--Messages_I1_E2": {
+        "x": 903,
+        "y": 15,
+        "w": 200,
+        "h": 59
+      },
+      "Core--Container--String_I2_E1": {
+        "x": 184,
+        "y": -39,
+        "w": 200,
+        "h": 85
+      },
+      "Core--Container--String_I4_E1": {
+        "x": 895,
+        "y": 301,
+        "w": 200,
+        "h": 85
+      },
+      "Core--Container--String_I4_E2": {
+        "x": 349,
+        "y": 182,
+        "w": 200,
+        "h": 85
+      },
+      "Core--Container--String_I4_E3": {
+        "x": 577,
+        "y": 160,
+        "w": 200,
+        "h": 85
+      },
+      "Core--Container--String_I4_E4": {
+        "x": 589,
+        "y": 240,
+        "w": 200,
+        "h": 85
+      },
+      "Core--Container--String_I4_E5": {
+        "x": 694,
+        "y": 212,
+        "w": 200,
+        "h": 85
+      },
+      "Core--Container--String_I4_E6": {
+        "x": 718,
+        "y": 192,
+        "w": 200,
+        "h": 85
+      },
+      "Core--Container--String_I4_E7": {
+        "x": 623,
+        "y": 204,
+        "w": 200,
+        "h": 59
+      },
+      "Core--Format--Json2List_I1_E1": {
+        "x": 903,
+        "y": 122,
+        "w": 200,
+        "h": 59
+      },
+      "Exec--Exec_I1_E1": {
+        "x": 593,
+        "y": 66,
+        "w": 200,
+        "h": 83
+      },
+      "Exec--File--Edit_I1_E1": {
+        "x": 579,
+        "y": 49,
+        "w": 200,
+        "h": 83
+      },
+      "Exec--File--Grep_I1_E1": {
+        "x": 711,
+        "y": 81,
+        "w": 200,
+        "h": 83
+      },
+      "Exec--File--Read_I1_E1": {
+        "x": 587,
+        "y": 131,
+        "w": 200,
+        "h": 83
+      },
+      "Exec--File--Write_I1_E1": {
+        "x": 688,
+        "y": 110,
+        "w": 200,
+        "h": 83
+      },
+      "Exec--Terminal--Create_I1_E1": {
+        "x": 649,
+        "y": 43,
+        "w": 200,
+        "h": 59
+      },
+      "Exec--Terminal--Read_I1_E1": {
+        "x": 620,
+        "y": 59,
+        "w": 200,
+        "h": 85
+      },
+      "Json--JsonStack_I1_E1": {
+        "x": 901,
+        "y": 96,
+        "w": 200,
+        "h": 107
+      },
+      "Json--JsonStack_I2_E1": {
+        "x": 939,
+        "y": 551,
+        "w": 200,
+        "h": 107
+      },
+      "Json--JsonStack_I3_E1": {
+        "x": 1204,
+        "y": 551,
+        "w": 200,
+        "h": 107
+      },
+      "Json--Property--GetBool_I1_E1": {
+        "x": 1005,
+        "y": 345,
+        "w": 200,
+        "h": 85
+      },
+      "Json--Property--GetBool_I2_E1": {
+        "x": 1005,
+        "y": 452,
+        "w": 200,
+        "h": 85
+      },
+      "Json--Property--GetInt_I1_E1": {
+        "x": 1420,
+        "y": 263,
+        "w": 200,
+        "h": 85
+      },
+      "Json--Property--GetInt_I2_E1": {
+        "x": 1006,
+        "y": 550,
+        "w": 200,
+        "h": 85
+      },
+      "Json--Property--GetJson_I1_E1": {
+        "x": 1423,
+        "y": 153,
+        "w": 200,
+        "h": 85
+      },
+      "Json--Property--GetString_I1_E1": {
+        "x": 544,
+        "y": 62,
+        "w": 200,
+        "h": 85
+      },
+      "Json--Property--GetString_I2_E1": {
+        "x": 1005,
+        "y": 240,
+        "w": 200,
+        "h": 85
+      },
+      "Json--Property--GetString_I3_E1": {
+        "x": 626,
+        "y": 99,
+        "w": 200,
+        "h": 85
+      },
+      "Json--Property--GetString_I4_E1": {
+        "x": 1006,
+        "y": 51,
+        "w": 200,
+        "h": 85
+      },
+      "Json--Property--GetString_I5_E1": {
+        "x": 394,
+        "y": 61,
+        "w": 200,
+        "h": 85
+      },
+      "Json--Property--GetString_I6_E1": {
+        "x": 1006,
+        "y": 146,
+        "w": 200,
+        "h": 85
+      },
+      "Json--Property--SetString_I10_E1": {
+        "x": 873,
+        "y": 59,
+        "w": 200,
+        "h": 109
+      },
+      "Json--Property--SetString_I11_E1": {
+        "x": 924,
+        "y": 54,
+        "w": 200,
+        "h": 109
+      },
+      "Json--Property--SetString_I1_E1": {
+        "x": 860,
+        "y": 76,
+        "w": 200,
+        "h": 109
+      },
+      "Json--Property--SetString_I5_E1": {
+        "x": 1402,
+        "y": 23,
+        "w": 200,
+        "h": 243
+      },
+      "Json--Property--SetString_I6_E1": {
+        "x": 842,
+        "y": 64,
+        "w": 200,
+        "h": 109
+      },
+      "Json--Property--SetString_I7_E1": {
+        "x": 869,
+        "y": 138,
+        "w": 200,
+        "h": 109
+      },
+      "Json--Property--SetString_I8_E1": {
+        "x": 941,
+        "y": 114,
+        "w": 200,
+        "h": 109
+      },
+      "Json--Property--SetString_I9_E1": {
+        "x": 959,
+        "y": 109,
+        "w": 200,
+        "h": 109
+      },
+      "LLM--AddMedia_I1_E1": {
+        "x": 886,
+        "y": 36,
+        "w": 200,
+        "h": 107
+      },
+      "LLM--OpenAI--Chat_I1_E1": {
+        "x": 1165,
+        "y": 67,
+        "w": 200,
+        "h": 232
+      },
+      "LLM--OpenAI--Chat_I1_E2": {
+        "x": 663,
+        "y": 67,
+        "w": 200,
+        "h": 184
+      },
+      "LLM--OpenAI--Chat_I1_E3": {
+        "x": 1333,
+        "y": 54,
+        "w": 200,
+        "h": 232
+      },
+      "LLM--OpenAI--ToolCallParser_I1_E1": {
+        "x": 47,
+        "y": 101,
+        "w": 200,
+        "h": 107
+      },
+      "LLM--OpenAI--ToolResultBuilder_I1_E1": {
+        "x": 1286,
+        "y": 113,
+        "w": 200,
+        "h": 83
+      },
+      "Logic--After_I2_E1": {
+        "x": 1854,
+        "y": -112,
+        "w": 200,
+        "h": 59
+      },
+      "Logic--Compare--CompareBool_I1_E1": {
+        "x": 1148,
+        "y": 57,
+        "w": 200,
+        "h": 83
+      },
+      "Logic--Compare--CompareBool_I2_E1": {
+        "x": -208,
+        "y": 166,
+        "w": 200,
+        "h": 83
+      },
+      "Logic--Compare--CompareBool_I3_E1": {
+        "x": 49,
+        "y": 414,
+        "w": 200,
+        "h": 83
+      },
+      "Logic--Compare--CompareBool_I4_E1": {
+        "x": 78,
+        "y": 110,
+        "w": 200,
+        "h": 83
+      },
+      "Logic--Compare--CompareInt_I1_E1": {
+        "x": -71,
+        "y": 40,
+        "w": 200,
+        "h": 131
+      },
+      "Logic--Or_I1_E1": {
+        "x": 835,
+        "y": 105,
+        "w": 200,
+        "h": 59
+      },
+      "Logic--RunWorkflow_I1_E1": {
+        "x": 1977,
+        "y": 168,
+        "w": 200,
+        "h": 85
+      },
+      "Logic--RunWorkflow_I2_E1": {
+        "x": 568,
+        "y": 182,
+        "w": 200,
+        "h": 83
+      },
+      "Logic--RunWorkflow_I3_E1": {
+        "x": 1728,
+        "y": 113,
+        "w": 200,
+        "h": 85
+      },
+      "Logic--RunWorkflow_I4_E1": {
+        "x": 2233,
+        "y": 167,
+        "w": 200,
+        "h": 85
+      },
+      "Logic--RunWorkflow_I5_E1": {
+        "x": 673,
+        "y": -35,
+        "w": 200,
+        "h": 85
+      },
+      "Logic--RunWorkflow_I6_E1": {
+        "x": 1873,
+        "y": 24,
+        "w": 200,
+        "h": 85
+      },
+      "Logic--RunWorkflow_I7_E1": {
+        "x": 567,
+        "y": 33,
+        "w": 200,
+        "h": 85
+      },
+      "MCP--McpClient_I1_E2": {
+        "x": 592,
+        "y": 123,
+        "w": 200,
+        "h": 217
+      },
+      "Me--BubbleUI_I2_E1": {
+        "x": 1207,
+        "y": -7,
+        "w": 200,
+        "h": 59
+      },
+      "Me--BubbleUI_I2_E2": {
+        "x": 616,
+        "y": 20,
+        "w": 411,
+        "h": 366
+      },
+      "System--Save_I1_E1": {
+        "x": 2494,
+        "y": 173,
+        "w": 200,
+        "h": 59
+      },
+      "System--Save_I2_E1": {
+        "x": 1814,
+        "y": 51,
+        "w": 200,
+        "h": 59
+      },
+      "System--UpdateNode_I1_E1": {
+        "x": 1208,
+        "y": 154,
+        "w": 200,
+        "h": 85
+      },
+      "UI--Conversation_I1_E1": {
+        "x": 1167,
+        "y": 316,
+        "w": 200,
+        "h": 59
+      },
+      "UI--Conversation_I1_E2": {
+        "x": 118,
+        "y": 27,
+        "w": 519,
+        "h": 610
+      },
+      "UI--Conversation_I1_E3": {
+        "x": 1426,
+        "y": 68,
+        "w": 200,
+        "h": 59
+      },
+      "UI--Conversation_I1_E4": {
+        "x": 1509,
+        "y": 110,
+        "w": 200,
+        "h": 59
+      },
+      "UI--Conversation_I1_E5": {
+        "x": 1609,
+        "y": -147,
+        "w": 200,
+        "h": 158
+      },
+      "UI--Conversation_I1_E6": {
+        "x": 1638,
+        "y": 24,
+        "w": 200,
+        "h": 158
+      },
+      "UI--Conversation_I1_E7": {
+        "x": 428,
+        "y": 67,
+        "w": 200,
+        "h": 158
+      },
+      "UI--Conversation_I1_E8": {
+        "x": 1142,
+        "y": 86,
+        "w": 200,
+        "h": 158
+      }
+    }
+  },
+  "property": {
+    "name": "PersonalAgent",
+    "author": "noddock",
+    "version": "v1.0.0",
+    "description": "## my personal agent",
+    "tutorial": "open main UI",
+    "tags": [
+      "Tool",
+      "Safari"
+    ],
+    "dependencies": [
+      "Qwen3.8 27b",
+      "DeepSeek v4.1 flash"
+    ],
+    "icon_url": "logo.png",
+    "banner_url": "",
+    "permission": "dangerous",
+    "created_at": "2026-11-26T12:51:44.673887+08:00",
+    "size": 0,
+    "enters": [
+      {
+        "nid": "UI--Conversation_I1_E2",
+        "template": "normal"
+      },
+      {
+        "nid": "Me--BubbleUI_I2_E2",
+        "template": "stick"
+      },
+      {
+        "nid": "Core--Container--Json_I5_E1",
+        "template": "normal"
+      }
+    ]
+  }
+}

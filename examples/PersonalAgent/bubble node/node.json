@@ -1,0 +1,32 @@
+{
+  "id": "Me--BubbleUI",
+  "name": "",
+  "description": "",
+  "parameters": [
+    {
+      "id": "talk_sentence",
+      "kind": "string",
+      "connect": ["input"],
+      "default": ""
+    },
+    {
+      "id": "stream_in_talk",
+      "kind": "stream",
+      "connect": ["input"],
+      "default": ""
+    },
+    {
+      "id": "capture_workflow",
+      "kind": "string",
+      "connect": ["edit"],
+      "default": ""
+    },
+    {
+      "id": "audio",
+      "kind": "string",
+      "connect": ["output"],
+      "default": ""
+    }
+  ],
+  "run_enter": "main.js"
+}

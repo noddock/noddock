@@ -1,12 +1,6 @@
 {
   "id": "example_project",
   "node_instances": {
-    "Core--Calculator--IntPlus_I2": {
-      "context": {},
-      "property": {
-        "async": false
-      }
-    },
     "Core--Container--Int_I1": {
       "context": {
         "int": -2
@@ -38,14 +32,16 @@
       }
     },
     "Core--Container--Int_I5": {
-      "context": {},
+      "context": {
+        "int": 10
+      },
       "property": {
         "async": false
       }
     },
     "Core--Container--Json_I1": {
       "context": {
-        "json": "[{\"role\":\"system\",\"content\":\"You are a helpful assistant.\"},{\"role\":\"user\",\"content\":\"\u003cwrite something here\u003e\"}]"
+        "json": "[{\"role\":\"system\",\"content\":\"You are a helpful assistant.\"},{\"role\":\"user\",\"content\":\"helo\"}]"
       },
       "property": {
         "async": false
@@ -73,17 +69,9 @@
         "async": false
       }
     },
-    "Core--Container--Json_I14": {
-      "context": {
-        "json": "[]"
-      },
-      "property": {
-        "async": false
-      }
-    },
     "Core--Container--Json_I2": {
       "context": {
-        "json": "{\"role\":\"user\",\"content\":\"You are now acting as a compaction engine for this AI coding assistant. Condense the conversation ABOVE into a structured checkpoint that lets another model resume the work with no loss of essential context.\\n\\n Output EXACTLY the Markdown structure below: keep every section, in order. Use terse bullets, not prose paragraphs. Write \\\"(none)\\\" for an empty section — never drop a section.\\n\\n ## Primary Request and Intent\\n - [the user's original and evolving goals; quote verbatim where the exact wording matters]\\n\\n ## Key Technical Concepts\\n - [technologies, frameworks, patterns, and conventions in play]\\n\\n ## Files and Code\\n - [exact path: why it matters, key changes or snippets]\\n\\n ## Errors and Fixes\\n - [error: how it was resolved, plus any related user feedback]\\n\\n ## Pending Jobs\\n - [explicitly requested work not yet completed]\\n\\n ## Current Work\\n - [precisely what was in progress at this checkpoint]\\n\\n ## Next Step\\n - [the single next action, directly in line with the most recent request, or \\\"(none)\\\"]\\n\\n ## Critical Context\\n - [decisions and their rationale, constraints, user preferences, open questions, data needed to continue]\\n\\n Rules:\\n - Write concise English engineering prose. Preserve exact file paths, commands, error strings, identifiers, numeric values, function signatures, and syntax fragments.\\n - Capture user feedback and explicit instructions faithfully, especially corrections.\\n - Do NOT mention this summarization request or that the context was compacted.\\n - Output only the checkpoint text: do not call any tool or take any other action.\\n - If the conversation already contains a \u003ccompacted-summary\u003e block, it is a PRIOR checkpoint. Do not copy it forward verbatim: preserve still-true facts, drop stale ones, and merge newer information into a single consolidated summary under the same structure.\"}"
+        "json": "{\"role\":\"user\",\"content\":\"please compress the above history\"}"
       },
       "property": {
         "async": false
@@ -92,14 +80,6 @@
     "Core--Container--Json_I3": {
       "context": {
         "json": "{\"result\":{\"name\":\"小明\"}}"
-      },
-      "property": {
-        "async": false
-      }
-    },
-    "Core--Container--Json_I4": {
-      "context": {
-        "json": "[]"
       },
       "property": {
         "async": false
@@ -127,14 +107,6 @@
         "async": false
       }
     },
-    "Core--Container--Json_I8": {
-      "context": {
-        "json": "[{\"role\":\"user\",\"content\":\"What is my name?\"}]"
-      },
-      "property": {
-        "async": false
-      }
-    },
     "Core--Container--Json_I9": {
       "context": {
         "json": "{\"result\":{\"name\":\"小明\"}}"
@@ -150,19 +122,9 @@
       }
     },
     "Core--Container--List_I2": {
-      "context": {},
-      "property": {
-        "async": false
-      }
-    },
-    "Core--Container--List_I3": {
-      "context": {},
-      "property": {
-        "async": false
-      }
-    },
-    "Core--Container--List_I4": {
-      "context": {},
+      "context": {
+        "list": "[{\"role\":\"user\",\"content\":\"What is my name?\"}]"
+      },
       "property": {
         "async": false
       }
@@ -219,13 +181,7 @@
         "async": false
       }
     },
-    "Json--JsonLength_I1": {
-      "context": {},
-      "property": {
-        "async": false
-      }
-    },
-    "Json--JsonListReplace_I2": {
+    "Core--Format--Json2List_I1": {
       "context": {},
       "property": {
         "async": false
@@ -325,7 +281,7 @@
     },
     "Logic--RunWorkflow_I1": {
       "context": {
-        "target": "example2_tool_call_cycle"
+        "target": "example2_tool_call"
       },
       "property": {
         "async": true
@@ -334,14 +290,6 @@
     "Logic--RunWorkflow_I2": {
       "context": {
         "target": "example2_tool_call_cycle"
-      },
-      "property": {
-        "async": true
-      }
-    },
-    "Logic--RunWorkflow_I3": {
-      "context": {
-        "target": "example2_tool_call"
       },
       "property": {
         "async": true
@@ -361,14 +309,6 @@
       },
       "property": {
         "async": true
-      }
-    },
-    "Logic--Stop_I1": {
-      "context": {
-        "stop": false
-      },
-      "property": {
-        "async": false
       }
     },
     "Logic--Wait_I1": {
@@ -407,7 +347,7 @@
       "context": {
         "chat_workflow": "example1_chat_workflow",
         "compress_workflow": "example1_compress_workflow",
-        "messages": "[{\"content\":\"You are a helpful assistant!\",\"role\":\"system\"},{\"content\":\"How are you!\",\"role\":\"user\"}]"
+        "messages": "[{\"content\":\"You are a helpful assistant!\",\"role\":\"system\"},{\"content\":\"How are you!\",\"role\":\"user\"},{\"content\":\"I'm doing well, thanks for asking! Ready to help with whatever you need — what's on your mind?\",\"role\":\"assistant\"}]"
       },
       "property": {
         "async": false
@@ -415,24 +355,6 @@
     }
   },
   "node_execs": {
-    "Core--Calculator--IntPlus_I2_E1": {
-      "property": {
-        "custom_render_path": "",
-        "is_collapsed": false,
-        "custom_name": "",
-        "param_connects": {
-          "a": [
-            "input"
-          ],
-          "b": [
-            "edit"
-          ],
-          "sum": [
-            "output"
-          ]
-        }
-      }
-    },
     "Core--Container--Int_I1_E1": {
       "property": {
         "custom_render_path": "",
@@ -573,20 +495,6 @@
         }
       }
     },
-    "Core--Container--Json_I14_E1": {
-      "property": {
-        "custom_render_path": "",
-        "is_collapsed": false,
-        "custom_name": "",
-        "param_connects": {
-          "json": [
-            "input",
-            "edit",
-            "output"
-          ]
-        }
-      }
-    },
     "Core--Container--Json_I1_E1": {
       "property": {
         "custom_render_path": "",
@@ -630,20 +538,6 @@
       }
     },
     "Core--Container--Json_I3_E1": {
-      "property": {
-        "custom_render_path": "",
-        "is_collapsed": false,
-        "custom_name": "",
-        "param_connects": {
-          "json": [
-            "input",
-            "edit",
-            "output"
-          ]
-        }
-      }
-    },
-    "Core--Container--Json_I4_E1": {
       "property": {
         "custom_render_path": "",
         "is_collapsed": false,
@@ -713,48 +607,6 @@
         }
       }
     },
-    "Core--Container--Json_I8_E1": {
-      "property": {
-        "custom_render_path": "",
-        "is_collapsed": false,
-        "custom_name": "",
-        "param_connects": {
-          "json": [
-            "input",
-            "edit",
-            "output"
-          ]
-        }
-      }
-    },
-    "Core--Container--Json_I8_E2": {
-      "property": {
-        "custom_render_path": "",
-        "is_collapsed": false,
-        "custom_name": "",
-        "param_connects": {
-          "json": [
-            "input",
-            "edit",
-            "output"
-          ]
-        }
-      }
-    },
-    "Core--Container--Json_I8_E3": {
-      "property": {
-        "custom_render_path": "",
-        "is_collapsed": false,
-        "custom_name": "",
-        "param_connects": {
-          "json": [
-            "input",
-            "edit",
-            "output"
-          ]
-        }
-      }
-    },
     "Core--Container--Json_I9_E1": {
       "property": {
         "custom_render_path": "",
@@ -784,20 +636,6 @@
       }
     },
     "Core--Container--Json_I9_E3": {
-      "property": {
-        "custom_render_path": "",
-        "is_collapsed": true,
-        "custom_name": "",
-        "param_connects": {
-          "json": [
-            "input",
-            "edit",
-            "output"
-          ]
-        }
-      }
-    },
-    "Core--Container--Json_I9_E4": {
       "property": {
         "custom_render_path": "",
         "is_collapsed": true,
@@ -861,6 +699,7 @@
           ],
           "list": [
             "input",
+            "edit",
             "output"
           ],
           "popout": [
@@ -880,8 +719,8 @@
           ],
           "list": [
             "input",
-            "output",
-            "edit"
+            "edit",
+            "output"
           ],
           "popout": [
             "output"
@@ -900,44 +739,7 @@
           ],
           "list": [
             "input",
-            "output"
-          ],
-          "popout": [
-            "output"
-          ]
-        }
-      }
-    },
-    "Core--Container--List_I3_E1": {
-      "property": {
-        "custom_render_path": "",
-        "is_collapsed": false,
-        "custom_name": "",
-        "param_connects": {
-          "append": [
-            "input"
-          ],
-          "list": [
-            "input",
-            "output"
-          ],
-          "popout": [
-            "output"
-          ]
-        }
-      }
-    },
-    "Core--Container--List_I4_E1": {
-      "property": {
-        "custom_render_path": "",
-        "is_collapsed": false,
-        "custom_name": "",
-        "param_connects": {
-          "append": [
-            "input"
-          ],
-          "list": [
-            "input",
+            "edit",
             "output"
           ],
           "popout": [
@@ -1056,39 +858,17 @@
         }
       }
     },
-    "Json--JsonLength_I1_E1": {
+    "Core--Format--Json2List_I1_E1": {
       "property": {
         "custom_render_path": "",
         "is_collapsed": false,
         "custom_name": "",
         "param_connects": {
-          "length": [
-            "output"
-          ],
-          "list": [
-            "input"
-          ]
-        }
-      }
-    },
-    "Json--JsonListReplace_I2_E1": {
-      "property": {
-        "custom_render_path": "",
-        "is_collapsed": false,
-        "custom_name": "",
-        "param_connects": {
-          "end": [
+          "json": [
             "input"
           ],
           "list": [
-            "input",
             "output"
-          ],
-          "replace": [
-            "input"
-          ],
-          "start": [
-            "input"
           ]
         }
       }
@@ -1522,12 +1302,6 @@
         "is_collapsed": false,
         "custom_name": "",
         "param_connects": {
-          "input": [
-            "input"
-          ],
-          "output": [
-            "output"
-          ],
           "target": [
             "edit"
           ],
@@ -1539,28 +1313,6 @@
       }
     },
     "Logic--RunWorkflow_I2_E1": {
-      "property": {
-        "custom_render_path": "",
-        "is_collapsed": false,
-        "custom_name": "",
-        "param_connects": {
-          "input": [
-            "input"
-          ],
-          "output": [
-            "output"
-          ],
-          "target": [
-            "edit"
-          ],
-          "then": [
-            "input",
-            "output"
-          ]
-        }
-      }
-    },
-    "Logic--RunWorkflow_I3_E1": {
       "property": {
         "custom_render_path": "",
         "is_collapsed": false,
@@ -1614,22 +1366,6 @@
         }
       }
     },
-    "Logic--Stop_I1_E1": {
-      "property": {
-        "custom_render_path": "",
-        "is_collapsed": false,
-        "custom_name": "",
-        "param_connects": {
-          "stop": [
-            "edit"
-          ],
-          "then": [
-            "input",
-            "output"
-          ]
-        }
-      }
-    },
     "Logic--Wait_I1_E1": {
       "property": {
         "custom_render_path": "",
@@ -1658,28 +1394,6 @@
           ],
           "wait": [
             "edit"
-          ]
-        }
-      }
-    },
-    "MCP--McpClient_I1_E1": {
-      "property": {
-        "custom_render_path": "",
-        "is_collapsed": false,
-        "custom_name": "",
-        "param_connects": {
-          "call": [
-            "input"
-          ],
-          "config": [
-            "edit",
-            "input"
-          ],
-          "result": [
-            "output"
-          ],
-          "tools": [
-            "output"
           ]
         }
       }
@@ -1765,7 +1479,7 @@
           "start": [
             "output"
           ],
-          "stream_in": [
+          "stream_out": [
             "input"
           ]
         }
@@ -1795,6 +1509,9 @@
           ],
           "stream_in": [
             "input"
+          ],
+          "stream_out": [
+            "input"
           ]
         }
       }
@@ -1823,6 +1540,9 @@
           ],
           "stream_in": [
             "input"
+          ],
+          "stream_out": [
+            "input"
           ]
         }
       }
@@ -1833,6 +1553,9 @@
         "is_collapsed": false,
         "custom_name": "",
         "param_connects": {
+          "append": [
+            "input"
+          ],
           "chat_workflow": [
             "edit"
           ],
@@ -1849,7 +1572,7 @@
           "start": [
             "output"
           ],
-          "stream_in": [
+          "stream_out": [
             "input"
           ]
         }
@@ -1861,6 +1584,9 @@
         "is_collapsed": false,
         "custom_name": "",
         "param_connects": {
+          "append": [
+            "input"
+          ],
           "chat_workflow": [
             "edit"
           ],
@@ -1877,7 +1603,7 @@
           "start": [
             "output"
           ],
-          "stream_in": [
+          "stream_out": [
             "input"
           ]
         }
@@ -1953,45 +1679,31 @@
       "node_ids": [
         "LLM--OpenAI--Chat_I1_E3",
         "UI--Conversation_I1_E4",
-        "UI--Conversation_I1_E5",
         "Core--Container--Json_I2_E1",
-        "Core--Container--List_I3_E1",
-        "Core--Container--List_I4_E1",
-        "Core--Container--Json_I14_E1"
+        "UI--Conversation_I1_E5",
+        "Core--Format--Json2List_I1_E1"
       ],
       "edges": [
         {
           "fromNode": "Core--Container--Json_I2_E1",
           "fromParam": "json",
-          "toNode": "Core--Container--List_I3_E1",
+          "toNode": "UI--Conversation_I1_E4",
           "toParam": "append"
         },
         {
           "fromNode": "UI--Conversation_I1_E4",
           "fromParam": "messages",
-          "toNode": "Core--Container--List_I3_E1",
-          "toParam": "list"
-        },
-        {
-          "fromNode": "Core--Container--List_I3_E1",
-          "fromParam": "list",
           "toNode": "LLM--OpenAI--Chat_I1_E3",
           "toParam": "messages"
         },
         {
           "fromNode": "LLM--OpenAI--Chat_I1_E3",
           "fromParam": "reply",
-          "toNode": "Core--Container--List_I4_E1",
-          "toParam": "append"
+          "toNode": "Core--Format--Json2List_I1_E1",
+          "toParam": "json"
         },
         {
-          "fromNode": "Core--Container--Json_I14_E1",
-          "fromParam": "json",
-          "toNode": "Core--Container--List_I4_E1",
-          "toParam": "list"
-        },
-        {
-          "fromNode": "Core--Container--List_I4_E1",
+          "fromNode": "Core--Format--Json2List_I1_E1",
           "fromParam": "list",
           "toNode": "UI--Conversation_I1_E5",
           "toParam": "messages"
@@ -2033,18 +1745,11 @@
         "Core--Container--Json_I7_E2",
         "Json--Property--GetJson_I1_E1",
         "Logic--RunWorkflow_I2_E1",
-        "Core--Container--Json_I8_E1",
-        "Core--Container--Json_I8_E2",
-        "Core--Container--Json_I4_E1",
-        "Logic--RunWorkflow_I3_E1",
-        "Json--JsonListReplace_I2_E1",
-        "Json--JsonLength_I1_E1",
-        "Core--Calculator--IntPlus_I2_E1",
-        "Core--Container--Json_I8_E3",
         "Core--Container--Json_I12_E1",
+        "Core--Container--List_I1_E1",
         "Core--Container--List_I2_E1",
-        "Core--Container--List_I2_E2",
-        "Core--Container--List_I1_E1"
+        "Core--Container--List_I2_E3",
+        "Logic--RunWorkflow_I1_E1"
       ],
       "edges": [
         {
@@ -2060,84 +1765,6 @@
           "toParam": "tools"
         },
         {
-          "fromNode": "LLM--OpenAI--Chat_I1_E5",
-          "fromParam": "messages",
-          "toNode": "Core--Container--Json_I8_E1",
-          "toParam": "json"
-        },
-        {
-          "fromNode": "Core--Container--Json_I8_E1",
-          "fromParam": "json",
-          "toNode": "Json--JsonLength_I1_E1",
-          "toParam": "list"
-        },
-        {
-          "fromNode": "Json--JsonListReplace_I2_E1",
-          "fromParam": "list",
-          "toNode": "Core--Container--Json_I8_E2",
-          "toParam": "json"
-        },
-        {
-          "fromNode": "Core--Calculator--IntPlus_I2_E1",
-          "fromParam": "sum",
-          "toNode": "Json--JsonListReplace_I2_E1",
-          "toParam": "start"
-        },
-        {
-          "fromNode": "Core--Calculator--IntPlus_I2_E1",
-          "fromParam": "sum",
-          "toNode": "Json--JsonListReplace_I2_E1",
-          "toParam": "end"
-        },
-        {
-          "fromNode": "Json--JsonLength_I1_E1",
-          "fromParam": "length",
-          "toNode": "Core--Calculator--IntPlus_I2_E1",
-          "toParam": "a"
-        },
-        {
-          "fromNode": "Core--Container--Json_I8_E1",
-          "fromParam": "json",
-          "toNode": "Json--JsonListReplace_I2_E1",
-          "toParam": "list"
-        },
-        {
-          "fromNode": "Core--Container--Json_I8_E2",
-          "fromParam": "json",
-          "toNode": "Logic--RunWorkflow_I3_E1",
-          "toParam": "then"
-        },
-        {
-          "fromNode": "Core--Container--Json_I8_E3",
-          "fromParam": "json",
-          "toNode": "LLM--OpenAI--Chat_I1_E5",
-          "toParam": "messages"
-        },
-        {
-          "fromNode": "Core--Container--Json_I4_E1",
-          "fromParam": "json",
-          "toNode": "Core--Container--List_I2_E1",
-          "toParam": "list"
-        },
-        {
-          "fromNode": "Core--Container--List_I2_E1",
-          "fromParam": "list",
-          "toNode": "Logic--RunWorkflow_I2_E1",
-          "toParam": "then"
-        },
-        {
-          "fromNode": "Logic--RunWorkflow_I2_E1",
-          "fromParam": "then",
-          "toNode": "Core--Container--List_I2_E2",
-          "toParam": "list"
-        },
-        {
-          "fromNode": "Core--Container--List_I2_E2",
-          "fromParam": "list",
-          "toNode": "Json--JsonListReplace_I2_E1",
-          "toParam": "replace"
-        },
-        {
           "fromNode": "Json--Property--GetJson_I1_E1",
           "fromParam": "value",
           "toNode": "Core--Container--List_I1_E1",
@@ -2147,6 +1774,24 @@
           "fromNode": "Core--Container--List_I1_E1",
           "fromParam": "list",
           "toNode": "Logic--RunWorkflow_I2_E1",
+          "toParam": "then"
+        },
+        {
+          "fromNode": "Core--Container--List_I2_E1",
+          "fromParam": "list",
+          "toNode": "LLM--OpenAI--Chat_I1_E5",
+          "toParam": "messages"
+        },
+        {
+          "fromNode": "LLM--OpenAI--Chat_I1_E5",
+          "fromParam": "messages",
+          "toNode": "Core--Container--List_I2_E3",
+          "toParam": "list"
+        },
+        {
+          "fromNode": "Logic--RunWorkflow_I2_E1",
+          "fromParam": "then",
+          "toNode": "Logic--RunWorkflow_I1_E1",
           "toParam": "then"
         }
       ],
@@ -2159,7 +1804,6 @@
       "node_ids": [
         "Logic--Compare--CompareString_I2_E1",
         "Core--Container--Json_I3_E1",
-        "Logic--RunWorkflow_I1_E1",
         "LLM--OpenAI--ToolCallParser_I1_E1",
         "LLM--OpenAI--ToolResultBuilder_I1_E1",
         "Core--Container--Json_I9_E1",
@@ -2168,11 +1812,8 @@
         "Logic--Compare--CompareString_I1_E1",
         "Core--Container--Json_I10_E1",
         "Core--Container--Json_I9_E3",
-        "MCP--McpClient_I1_E1",
-        "Core--Container--Json_I9_E4",
-        "Logic--Stop_I1_E1",
-        "Core--Container--List_I2_E3",
-        "Core--Container--List_I1_E2"
+        "Core--Container--List_I1_E2",
+        "Core--Container--List_I2_E2"
       ],
       "edges": [
         {
@@ -2242,46 +1883,16 @@
           "toParam": "json"
         },
         {
-          "fromNode": "MCP--McpClient_I1_E1",
-          "fromParam": "result",
-          "toNode": "Core--Container--Json_I9_E4",
-          "toParam": "json"
-        },
-        {
-          "fromNode": "Core--Container--Json_I9_E4",
-          "fromParam": "json",
-          "toNode": "Logic--Or_I1_E1",
-          "toParam": "then"
-        },
-        {
-          "fromNode": "Logic--Stop_I1_E1",
-          "fromParam": "then",
-          "toNode": "MCP--McpClient_I1_E1",
+          "fromNode": "Core--Container--List_I1_E2",
+          "fromParam": "popout",
+          "toNode": "LLM--OpenAI--ToolCallParser_I1_E1",
           "toParam": "call"
         },
         {
           "fromNode": "LLM--OpenAI--ToolResultBuilder_I1_E1",
           "fromParam": "result",
-          "toNode": "Core--Container--List_I2_E3",
+          "toNode": "Core--Container--List_I2_E2",
           "toParam": "append"
-        },
-        {
-          "fromNode": "Core--Container--List_I2_E3",
-          "fromParam": "list",
-          "toNode": "Logic--RunWorkflow_I1_E1",
-          "toParam": "then"
-        },
-        {
-          "fromNode": "Core--Container--List_I1_E2",
-          "fromParam": "popout",
-          "toNode": "MCP--McpClient_I1_E1",
-          "toParam": "call"
-        },
-        {
-          "fromNode": "Core--Container--List_I1_E2",
-          "fromParam": "popout",
-          "toNode": "LLM--OpenAI--ToolCallParser_I1_E1",
-          "toParam": "call"
         }
       ],
       "property": {
@@ -2581,12 +2192,6 @@
       }
     },
     "node_layouts": {
-      "Core--Calculator--IntPlus_I2_E1": {
-        "x": 1570,
-        "y": 241,
-        "w": 200,
-        "h": 85
-      },
       "Core--Container--Int_I1_E1": {
         "x": 601,
         "y": 26,
@@ -2647,12 +2252,6 @@
         "w": 200,
         "h": 193
       },
-      "Core--Container--Json_I14_E1": {
-        "x": 662,
-        "y": -164,
-        "w": 200,
-        "h": 193
-      },
       "Core--Container--Json_I1_E1": {
         "x": 41,
         "y": 52,
@@ -2666,20 +2265,14 @@
         "h": 193
       },
       "Core--Container--Json_I2_E1": {
-        "x": 145,
-        "y": 287,
+        "x": 181,
+        "y": 60,
         "w": 200,
         "h": 193
       },
       "Core--Container--Json_I3_E1": {
         "x": 899,
         "y": -173,
-        "w": 200,
-        "h": 193
-      },
-      "Core--Container--Json_I4_E1": {
-        "x": 637,
-        "y": -270,
         "w": 200,
         "h": 193
       },
@@ -2690,8 +2283,8 @@
         "h": 474
       },
       "Core--Container--Json_I6_E1": {
-        "x": 649,
-        "y": 314,
+        "x": 651,
+        "y": 294,
         "w": 200,
         "h": 193
       },
@@ -2704,24 +2297,6 @@
       "Core--Container--Json_I7_E2": {
         "x": 76,
         "y": 190,
-        "w": 200,
-        "h": 193
-      },
-      "Core--Container--Json_I8_E1": {
-        "x": 644,
-        "y": 199,
-        "w": 200,
-        "h": 193
-      },
-      "Core--Container--Json_I8_E2": {
-        "x": 2091,
-        "y": -24,
-        "w": 200,
-        "h": 193
-      },
-      "Core--Container--Json_I8_E3": {
-        "x": 74,
-        "y": -33,
         "w": 200,
         "h": 193
       },
@@ -2743,15 +2318,9 @@
         "w": 200,
         "h": 59
       },
-      "Core--Container--Json_I9_E4": {
-        "x": 1153,
-        "y": 665,
-        "w": 200,
-        "h": 59
-      },
       "Core--Container--List_I1_E1": {
-        "x": 944,
-        "y": -5,
+        "x": 871,
+        "y": 33,
         "w": 200,
         "h": 217
       },
@@ -2762,34 +2331,22 @@
         "h": 83
       },
       "Core--Container--List_I2_E1": {
-        "x": 937,
-        "y": -195,
+        "x": 83,
+        "y": -46,
         "w": 200,
-        "h": 83
+        "h": 217
       },
       "Core--Container--List_I2_E2": {
-        "x": 1565,
-        "y": -32,
+        "x": 2222,
+        "y": 175,
         "w": 200,
         "h": 217
       },
       "Core--Container--List_I2_E3": {
-        "x": 2216,
-        "y": 195,
+        "x": 614,
+        "y": -105,
         "w": 200,
-        "h": 83
-      },
-      "Core--Container--List_I3_E1": {
-        "x": 407,
-        "y": 73,
-        "w": 200,
-        "h": 83
-      },
-      "Core--Container--List_I4_E1": {
-        "x": 890,
-        "y": 68,
-        "w": 200,
-        "h": 83
+        "h": 217
       },
       "Core--Container--List_I5_E1": {
         "x": 1402,
@@ -2833,21 +2390,15 @@
         "w": 200,
         "h": 85
       },
-      "Json--JsonLength_I1_E1": {
-        "x": 1038,
-        "y": 252,
+      "Core--Format--Json2List_I1_E1": {
+        "x": 898,
+        "y": 63,
         "w": 200,
         "h": 59
       },
-      "Json--JsonListReplace_I2_E1": {
-        "x": 1827,
-        "y": -26,
-        "w": 200,
-        "h": 131
-      },
       "Json--Property--GetJson_I1_E1": {
-        "x": 646,
-        "y": 1,
+        "x": 610,
+        "y": 137,
         "w": 200,
         "h": 85
       },
@@ -2948,26 +2499,20 @@
         "h": 85
       },
       "Logic--Or_I1_E1": {
-        "x": 1424,
-        "y": 309,
+        "x": 1430,
+        "y": 109,
         "w": 200,
         "h": 59
       },
       "Logic--RunWorkflow_I1_E1": {
-        "x": 2466,
-        "y": 272,
+        "x": 1410,
+        "y": 36,
         "w": 200,
         "h": 85
       },
       "Logic--RunWorkflow_I2_E1": {
-        "x": 1249,
-        "y": -8,
-        "w": 200,
-        "h": 85
-      },
-      "Logic--RunWorkflow_I3_E1": {
-        "x": 2362,
-        "y": -22,
+        "x": 1138,
+        "y": 34,
         "w": 200,
         "h": 85
       },
@@ -2983,12 +2528,6 @@
         "w": 200,
         "h": 85
       },
-      "Logic--Stop_I1_E1": {
-        "x": 68,
-        "y": 604,
-        "w": 200,
-        "h": 85
-      },
       "Logic--Wait_I1_E1": {
         "x": 595,
         "y": 199,
@@ -3000,12 +2539,6 @@
         "y": 169,
         "w": 200,
         "h": 85
-      },
-      "MCP--McpClient_I1_E1": {
-        "x": 373,
-        "y": 611,
-        "w": 200,
-        "h": 217
       },
       "MCP--McpClient_I1_E2": {
         "x": 298,
@@ -3029,7 +2562,7 @@
         "x": 102,
         "y": 17,
         "w": 885,
-        "h": 766
+        "h": 742
       },
       "UI--Conversation_I1_E2": {
         "x": 1463,
@@ -3038,20 +2571,20 @@
         "h": 134
       },
       "UI--Conversation_I1_E3": {
-        "x": 1460,
-        "y": 261,
+        "x": 1469,
+        "y": 194,
         "w": 200,
         "h": 134
       },
       "UI--Conversation_I1_E4": {
-        "x": 144,
-        "y": 71,
+        "x": 426,
+        "y": 58,
         "w": 200,
         "h": 134
       },
       "UI--Conversation_I1_E5": {
-        "x": 1126,
-        "y": 68,
+        "x": 1128,
+        "y": 70,
         "w": 200,
         "h": 134
       }
@@ -3059,7 +2592,7 @@
   },
   "property": {
     "name": "example_project",
-    "author": "🕶️noddockdev",
+    "author": "noddock",
     "version": "v0.1.0",
     "description": "reference: https://noddock.com/v1/tutorial",
     "tutorial": "- Read Tutorial in Website \n\n - Open Editor to try",
@@ -3076,8 +2609,6 @@
     "permission": "dangerous",
     "created_at": "2026-10-22T23:15:49.286754+08:00",
     "size": 0,
-    "enters": [
-      "UI--Conversation_I1_E1"
-    ]
+    "enters": []
   }
 }

@@ -195,6 +195,12 @@ func killTerminalProcessGroup(pid int) {
 	_ = syscall.Kill(-pid, syscall.SIGKILL)
 }
 
+// KillProcessGroup 杀掉整个进程组（含 shell 及其 spawn 的子进程，如无头浏览器的多进程）。
+// 供 exec 节点超时 cancel 用（Setpgid 使进程组 ID = shell PID）。
+func KillProcessGroup(pid int) error {
+	return syscall.Kill(-pid, syscall.SIGKILL)
+}
+
 // 用 signal 0 探测进程是否存在。
 func processAlive(pid int) bool {
 	return syscall.Kill(pid, 0) == nil

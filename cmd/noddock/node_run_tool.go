@@ -37,6 +37,9 @@ func (t *runTool) RunWorkflow(string) error {
 // mock：单节点运行没有可中断的运行态，no-op（返回 mock 结果）。
 func (t *runTool) Interrupt(rollback bool) {}
 
+// mock：单节点运行没有项目文件可保存，no-op（返回 mock 结果）。
+func (t *runTool) Save() error { return nil }
+
 // mock：没有 sandbox 前端，不会收到 EventHtmlDone，直接返回空 payload（返回 mock 结果）。
 func (t *runTool) WaitHtmlDone() (map[string]any, error) {
 	return map[string]any{}, nil

@@ -114,7 +114,7 @@ func init() {
 	manager.Register(&graph.NodeSpec{
 		ID:          "Image--DrawThingsHTTP",
 		Name:        "DrawThings (HTTP)",
-		Description: `Calls the local DrawThings HTTP API to generate an image. input: prompt + size/sampler; output: base64 image. \n due to the limitation of the DT\'s http server, the init_image accept only one image. \n Lora eg: [{"file": "xxx.ckpt", "mode": "all", "weight": 0.8}]`,
+		Description: `Calls the local DrawThings HTTP API to generate an image. input: prompt + size/sampler; output: base64 image. \n due to the limitation of the DT http server, the init_image accept only one image. \n Lora eg: [{"file": "xxx.ckpt", "mode": "all", "weight": 0.8}]`,
 		Plist: []*graph.Parameter{
 			&param_prompt,
 			&param_negative_prompt,

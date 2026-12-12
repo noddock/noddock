@@ -1,0 +1,231 @@
+<head>
+    <link rel="stylesheet" href="/assets/output.css" />
+    <!-- markdown 渲染（静态 message 用） -->
+    <script src="/assets/js/md_render.js"></script>
+    <!-- alpine -->
+    <script defer src="/assets/js_ext/alpine@3.14.8.min.js"></script>
+    <!-- conversation 专属样式（md 渲染 + 消息气泡，覆盖全局 .md-body） -->
+    <link rel="stylesheet" href="/assets/templates/conversation_md.css" />
+</head>
+
+<body class="bg-neutral-900 text-neutral-100 h-screen overflow-hidden" x-data="messagesDemo(__params)">
+    <div class="flex flex-col h-full">
+        <!-- ═══════════ 顶栏：标题 + Add Message ═══════════ -->
+        <div class="h-14 border-b border-neutral-800 flex items-center px-6 gap-3 text-sm">
+            <span class="font-bold">Messages</span>
+            <span class="text-gray-500 text-xs" x-text="messages.length + ' message(s)'"></span>
+            <div class="flex-1"></div>
+            <button class="bg-neutral-800 hover:bg-neutral-600 px-3 py-2 rounded-lg whitespace-nowrap"
+                @click="addMessage()">＋ Add Message</button>
+        </div>
+
+        <!-- ═══════════ 消息区 ═══════════ -->
+        <div class="flex-1 overflow-y-auto flex flex-col scroll-smooth" x-ref="messages">
+            <!-- 消息列表（正序：system 在顶，最新在底） -->
+            <template x-for="(msg, i) in messages" :key="i">
+                <div class="w-full px-6 py-2 msg-row">
+                    <div class="max-w-2xl mx-auto">
+                        <!-- 普通消息（user/assistant/system）：统一样式，#序号 + role 小标签 -->
+                        <template x-if="msg.role !== 'tool'">
+                            <div class="bg-neutral-800 rounded-lg px-4 py-3">
+                                <div class="text-xs text-gray-400 mb-1">
+                                    <span class="text-neutral-600 mr-1" x-text="'#' + (i + 1)"></span>
+                                    <span x-text="msg.role"></span>
+                                </div>
+                                <!-- content：string→markdown 渲染；多模态数组→逐 part 渲染（text/image/file） -->
+                                <template x-if="typeof msg.content === 'string'">
+                                    <div class="md-body" x-html="renderMd(msg.content)"></div>
+                                </template>
+                                <template x-if="Array.isArray(msg.content)">
+                                    <div class="space-y-2">
+                                        <template x-for="(part, pi) in msg.content" :key="pi">
+                                            <div>
+                                                <div class="md-body" x-show="part.type === 'text'"
+                                                    x-html="renderMd(part.text || '')"></div>
+                                                <img x-show="part.type === 'image_url'"
+                                                    :src="mediaSrc(part.image_url && part.image_url.url)"
+                                                    class="max-w-full max-h-20 rounded-md" alt="image" />
+                                                <div class="text-xs text-gray-400" x-show="part.type === 'file'"
+                                                    x-text="'📎 ' + ((part.file && part.file.filename) || '?')"></div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                                <!-- tool 调用（assistant.tool_calls）：折叠展示 -->
+                                <template x-if="msg.tool_calls && msg.tool_calls.length">
+                                    <div class="mt-2 space-y-1">
+                                        <template x-for="tc in msg.tool_calls" :key="tc.id">
+                                            <details
+                                                class="bg-neutral-950 border border-neutral-700 rounded-md px-3 py-2 text-sm">
+                                                <summary class="cursor-pointer text-gray-300"
+                                                    x-text="'🔧 ' + tc.function.name + '  ' + oneLine(tc.function.arguments)"></summary>
+                                                <div class="msg-content mt-2 text-xs text-gray-400"
+                                                    x-text="tc.function.arguments"></div>
+                                            </details>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                        <!-- tool 消息：输出可压缩（默认折叠） -->
+                        <template x-if="msg.role === 'tool'">
+                            <details class="bg-neutral-800 rounded-lg px-4 py-3">
+                                <summary class="cursor-pointer text-xs text-gray-400"
+                                    x-text="'#' + (i + 1) + ' ⚙ tool output ' + oneLine(contentText(msg.content))">
+                                </summary>
+                                <div class="msg-content mt-2" x-text="contentText(msg.content)"></div>
+                            </details>
+                        </template>
+
+                        <!-- 编辑面板（编辑态时显示在该消息下方） -->
+                        <div x-show="editing === i"
+                            class="bg-neutral-950 border border-neutral-700 rounded-lg p-3 space-y-2 mt-2">
+                            <div class="flex items-center gap-3">
+                                <label class="text-sm text-gray-400">role</label>
+                                <select x-model="editDraft.role"
+                                    class="bg-neutral-800 border border-neutral-700 rounded-md px-2 py-1 text-sm">
+                                    <option value="user">user</option>
+                                    <option value="assistant">assistant</option>
+                                    <option value="system">system</option>
+                                    <option value="tool">tool</option>
+                                </select>
+                            </div>
+                            <textarea x-model="editDraft.content" rows="4"
+                                class="w-full bg-neutral-800 border border-neutral-700 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-emerald-500"></textarea>
+                            <div class="flex gap-2 justify-end">
+                                <button class="bg-neutral-800 hover:bg-neutral-600 px-3 py-1 rounded-md text-sm"
+                                    @click="cancelEdit()">Cancel</button>
+                                <button
+                                    class="bg-emerald-500 hover:bg-emerald-600 text-black px-3 py-1 rounded-md text-sm"
+                                    @click="saveEdit()">Save</button>
+                            </div>
+                        </div>
+
+                        <!-- 操作条（hover 显示）：编辑 / 删除 -->
+                        <div class="msg-actions flex justify-end gap-1 mt-1">
+                            <button title="edit"
+                                class="w-6 h-6 rounded-md bg-neutral-950 border border-neutral-800 hover:bg-neutral-600 text-sm"
+                                @click="startEdit(i)">✎</button>
+                            <button title="delete"
+                                class="w-6 h-6 rounded-md bg-neutral-950 border border-neutral-800 hover:bg-neutral-600 text-sm"
+                                @click="deleteMessage(i)">✕</button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- 空状态 -->
+            <div class="w-full text-center text-gray-400 pt-8" x-show="messages.length === 0">
+                No messages yet — click "Add Message" to start.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function messagesDemo(params) {
+            return {
+                ...params,
+                messages: Array.isArray(params.messages) ? params.messages : [],
+                editing: -1, // 正在编辑的消息下标，-1 = 无
+                editDraft: { role: "user", content: "" },
+
+                // ── 初始化：监听 params-updated（后端 run 后更新） ──
+                init() {
+                    window.addEventListener("params-updated", () => {
+                        Object.assign(this, __params);
+                        this.updateMessages(__params.messages);
+                    });
+                },
+
+                // ── content 兼容：string 原样；多模态数组提取 text part + 图/文件占位符 ──
+                contentText(c) {
+                    if (typeof c === "string") return c;
+                    if (Array.isArray(c)) {
+                        return c.map(p =>
+                            p.type === "text" ? (p.text || "") :
+                                p.type === "image_url" ? "[image]" :
+                                    p.type === "file" ? `[file: ${(p.file && p.file.filename) || "?"}]` :
+                                        ""
+                        ).join("\n");
+                    }
+                    return "";
+                },
+
+                // ── 精简截断：取原始文本第一行 + 截断到 maxLen（不推测内容结构，tool arguments 可任意） ──
+                oneLine(s, maxLen = 60) {
+                    const line = String(s).split("\n")[0].trim();
+                    return line.length > maxLen ? line.slice(0, maxLen) + "…" : line;
+                },
+
+                // ── 媒体 URL → <img> src：data/绝对 URL 原样；相对路径 → 项目根解析 ──
+                mediaSrc(url) {
+                    if (!url) return "";
+                    if (url.startsWith("data:") || url.startsWith("http://") || url.startsWith("https://")) {
+                        return url;
+                    }
+                    return __projectFile(url, true);
+                },
+
+                // ── 添加消息（追加到末尾，进入编辑态） ──
+                addMessage() {
+                    this.messages.push({ role: "user", content: "" });
+                    this.newMessages();
+                    this.startEdit(this.messages.length - 1);
+                    this.scrollToBottom();
+                },
+
+                // ── 编辑（保留 tool_call_id / tool_calls 等附加字段） ──
+                startEdit(index) {
+                    if (index < 0 || index >= this.messages.length) return;
+                    // 多模态消息（content 是数组，含图/文件）：textarea 无法编辑数组，禁用避免丢媒体
+                    if (Array.isArray(this.messages[index].content)) {
+                        alert("This message contains media (image/file). Editing is disabled to avoid losing it.");
+                        return;
+                    }
+                    this.editing = index;
+                    this.editDraft = {
+                        role: this.messages[index].role || "user",
+                        content: this.messages[index].content || "",
+                    };
+                },
+                saveEdit() {
+                    if (this.editing < 0) return;
+                    const old = this.messages[this.editing];
+                    this.messages[this.editing] = { ...old, role: this.editDraft.role, content: this.editDraft.content };
+                    this.editing = -1;
+                    this.newMessages();
+                },
+                cancelEdit() { this.editing = -1 },
+
+                // ── 删除 ──
+                deleteMessage(index) {
+                    if (index < 0 || index >= this.messages.length) return;
+                    this.messages.splice(index, 1);
+                    this.newMessages();
+                },
+
+                // ── 同步（用 sandbox.js 包装的 __setValue） ──
+                patchParam(key, value) {
+                    return __setValue(key, value);
+                },
+                newMessages() {
+                    // 编辑类操作：PATCH 全量 messages 到节点参数
+                    return this.patchParam("messages", JSON.stringify(this.messages));
+                },
+                updateMessages(newMessages) {
+                    // 后端更新（run 后）：后端为准，整体替换（丢弃未保存的编辑草稿）
+                    this.editing = -1;
+                    if (Array.isArray(newMessages)) this.messages = newMessages;
+                    this.scrollToBottom();
+                },
+
+                scrollToBottom() {
+                    this.$nextTick(() => {
+                        const el = this.$refs.messages;
+                        if (el) el.scrollTop = el.scrollHeight;
+                    });
+                },
+            };
+        }
+    </script>
+</body>
